@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_obsidian_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tv_vault_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/doto_semibold"
+                    android:maxLines="1"
+                    android:text="Lab Baselines"
+                    android:textColor="@color/obsidian_on_bg"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tv_vault_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_obsidian_pill_elevated"
+                    android:fontFamily="@font/doto_semibold"
+                    android:paddingStart="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="2dp"
+                    android:text="New"
+                    android:textColor="@color/obsidian_on_secondary_container"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_vault_meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/doto_medium"
+                android:maxLines="1"
+                android:text="Dec 11, 2026 · 01_Body_Systems/00_Lab_Baselines.md"
+                android:textColor="@color/obsidian_on_surface_variant"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_vault_delete"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_obsidian_pill_elevated"
+            android:contentDescription="Delete record"
+            android:padding="7dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_sym_delete"
+            android:tint="@color/obsidian_on_surface_variant" />
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="6dp"
+            android:src="@drawable/ic_sym_chevron_right"
+            android:tint="@color/obsidian_on_surface_variant" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="10dp">
+
+        <FrameLayout
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_obsidian_pill_elevated">
+
+            <ImageView
+                android:id="@+id/iv_vault_icon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_sym_biotech"
+                android:tint="@color/obsidian_secondary" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tv_vault_summary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/doto"
+            android:maxLines="2"
+            android:text="Biomarkers &amp; baseline metrics stored locally."
+            android:textColor="@color/obsidian_on_surface_variant"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</LinearLayout>

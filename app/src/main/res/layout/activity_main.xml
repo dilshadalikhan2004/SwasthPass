@@ -1,0 +1,2609 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/obsidian_bg">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main_safe_area"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:id="@+id/content_host"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="430dp">
+
+            <!-- HIDDEN COMPATIBILITY CONTROLS -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone">
+
+                <Spinner
+                    android:id="@+id/sp_model_list"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone" />
+
+                <View
+                    android:id="@+id/v_tip"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/btn_test"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/btn_voice"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- ══════════════════════════════════════════
+                 SCREEN 0: HOME DASHBOARD
+                 ══════════════════════════════════════════ -->
+            <ScrollView
+                android:id="@+id/screen_home"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:paddingBottom="96dp"
+                android:scrollbars="none"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="20dp">
+
+                    <!-- Minimal Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingBottom="6dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tv_header_title"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/doto_semibold"
+                                    android:letterSpacing="-0.02"
+                                    android:text="Health Passport"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="20sp" />
+
+                                <View
+                                    android:id="@+id/home_status_dot"
+                                    android:layout_width="8dp"
+                                    android:layout_height="8dp"
+                                    android:layout_marginStart="8dp"
+                                    android:background="@drawable/bg_obsidian_dot_emerald" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tv_home_model_status"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/doto_medium"
+                                android:maxLines="1"
+                                android:text="On-device AI · Ready"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Hero Vault Pulse Card (Real Vault File & Clinical Summary) -->
+                    <LinearLayout
+                        android:id="@+id/card_home_pulse"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_obsidian_hero_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="bottom"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tv_home_score"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_medium"
+                                android:text="0"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="34sp" />
+
+                            <TextView
+                                android:id="@+id/tv_home_score_unit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_marginBottom="4dp"
+                                android:fontFamily="@font/doto"
+                                android:text="records"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/tv_home_score_caption"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="4dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/doto_medium"
+                                android:gravity="end"
+                                android:text="VAULT PULSE"
+                                android:textColor="@color/obsidian_primary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tv_home_pulse_detail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/doto"
+                            android:maxLines="1"
+                            android:text="Reading vault records…"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="11sp" />
+
+                        <com.nexa.demo.ui.ObsidianDotMatrixView
+                            android:id="@+id/home_dot_matrix"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="8dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tv_pulse_col_systems"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/doto_medium"
+                                android:gravity="center"
+                                android:text="Systems · 0"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tv_pulse_col_rx"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/doto_medium"
+                                android:gravity="center"
+                                android:text="Rx · 0"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tv_pulse_col_timeline"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/doto_medium"
+                                android:gravity="center"
+                                android:text="Timeline · 0"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tv_pulse_col_inbox"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/doto_medium"
+                                android:gravity="center"
+                                android:text="Inbox · 0"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- 2x2 Luminous Bento Grid Row 1 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <!-- Tile 1: Health Vault -->
+                        <LinearLayout
+                            android:id="@+id/tile_home_vault"
+                            android:layout_width="0dp"
+                            android:layout_height="164dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_obsidian_card"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tv_tile_vault_badge"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/doto_semibold"
+                                    android:text="Local files"
+                                    android:textColor="@color/obsidian_on_surface_variant"
+                                    android:textSize="11sp" />
+
+                                <FrameLayout
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:background="@drawable/bg_obsidian_pill_surface">
+
+                                    <ImageView
+                                        android:layout_width="15dp"
+                                        android:layout_height="15dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_sym_add"
+                                        android:tint="@color/obsidian_on_bg" />
+                                </FrameLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tv_tile_vault_count"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/doto_medium"
+                                    android:text="9"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="40sp"
+                                    android:textStyle="bold" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:orientation="horizontal">
+
+                                    <View
+                                        android:layout_width="4dp"
+                                        android:layout_height="4dp"
+                                        android:layout_marginEnd="4dp"
+                                        android:background="@drawable/bg_obsidian_pill_white" />
+
+                                    <View
+                                        android:layout_width="4dp"
+                                        android:layout_height="4dp"
+                                        android:layout_marginEnd="4dp"
+                                        android:background="@drawable/bg_obsidian_pill_white" />
+
+                                    <View
+                                        android:layout_width="4dp"
+                                        android:layout_height="4dp"
+                                        android:background="@drawable/bg_obsidian_pill_elevated" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_semibold"
+                                android:gravity="center"
+                                android:text="Health Vault"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <!-- Tile 2: Quick Scan (Luminous Medical Mint) -->
+                        <LinearLayout
+                            android:id="@+id/tile_home_scan"
+                            android:layout_width="0dp"
+                            android:layout_height="164dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_obsidian_bento_mint"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tv_tile_scan_badge"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/doto_semibold"
+                                    android:text="OCR ready"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="11sp" />
+
+                                <FrameLayout
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:background="@drawable/bg_obsidian_pill_surface">
+
+                                    <ImageView
+                                        android:layout_width="15dp"
+                                        android:layout_height="15dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_sym_document_scanner"
+                                        android:tint="@color/obsidian_on_bg" />
+                                </FrameLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/doto_medium"
+                                    android:letterSpacing="0.06"
+                                    android:text="SCAN"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="30sp"
+                                    android:textStyle="bold" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:orientation="horizontal">
+
+                                    <View
+                                        android:layout_width="4dp"
+                                        android:layout_height="4dp"
+                                        android:layout_marginEnd="4dp"
+                                        android:background="@drawable/bg_obsidian_dot_emerald" />
+
+                                    <View
+                                        android:layout_width="4dp"
+                                        android:layout_height="4dp"
+                                        android:layout_marginEnd="4dp"
+                                        android:background="@drawable/bg_obsidian_dot_emerald" />
+
+                                    <View
+                                        android:layout_width="4dp"
+                                        android:layout_height="4dp"
+                                        android:layout_marginEnd="4dp"
+                                        android:background="@drawable/bg_obsidian_dot_emerald" />
+
+                                    <View
+                                        android:layout_width="4dp"
+                                        android:layout_height="4dp"
+                                        android:background="@drawable/bg_obsidian_dot_emerald" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_semibold"
+                                android:gravity="center"
+                                android:text="Quick Scan"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- 2x2 Luminous Bento Grid Row 2 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <!-- Tile 3: AI Assistant -->
+                        <LinearLayout
+                            android:id="@+id/tile_home_chat"
+                            android:layout_width="0dp"
+                            android:layout_height="164dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_obsidian_bento_slate"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <TextView
+                                android:id="@+id/tv_tile_chat_model"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/doto_semibold"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="Gemma 4 · Local"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="11sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <FrameLayout
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:background="@drawable/bg_obsidian_pill_elevated">
+
+                                    <ImageView
+                                        android:layout_width="22dp"
+                                        android:layout_height="22dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_sym_stethoscope"
+                                        android:tint="@color/obsidian_primary" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:background="@drawable/bg_obsidian_pill_surface"
+                                    android:fontFamily="@font/doto_semibold"
+                                    android:paddingStart="10dp"
+                                    android:paddingTop="3dp"
+                                    android:paddingEnd="10dp"
+                                    android:paddingBottom="3dp"
+                                    android:text="Ask Doctor"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_semibold"
+                                android:gravity="center"
+                                android:text="AI Assistant"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <!-- Tile 4: Voice Note (Luminous Clinical Cyan) -->
+                        <LinearLayout
+                            android:id="@+id/tile_home_voice"
+                            android:layout_width="0dp"
+                            android:layout_height="164dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_obsidian_bento_cyan"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical"
+                            android:padding="14dp">
+
+                            <TextView
+                                android:id="@+id/tv_tile_voice_model"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/doto_semibold"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="Parakeet · Local"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="11sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tv_tile_voice_stat"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/doto_medium"
+                                    android:text="ASR"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="26sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:background="@drawable/bg_obsidian_pill_surface"
+                                    android:fontFamily="@font/doto_semibold"
+                                    android:paddingStart="10dp"
+                                    android:paddingTop="3dp"
+                                    android:paddingEnd="10dp"
+                                    android:paddingBottom="3dp"
+                                    android:text="Record"
+                                    android:textColor="@color/obsidian_on_secondary_container"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_semibold"
+                                android:gravity="center"
+                                android:text="Voice Note"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Care & Insights Hub: Offline Emergency Card + 4 Clinical Intelligence Tools -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="8dp"
+                        android:fontFamily="@font/doto_semibold"
+                        android:letterSpacing="0.06"
+                        android:text="CARE &amp; INSIGHTS"
+                        android:textColor="@color/obsidian_on_surface_variant"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/tile_home_emergency"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_obsidian_card"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_semibold"
+                                android:text="OFFLINE"
+                                android:textColor="@color/obsidian_error"
+                                android:textSize="10sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:fontFamily="@font/doto_semibold"
+                                android:text="Emergency Card"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/tv_home_emergency_sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/doto"
+                                android:maxLines="1"
+                                android:text="Blood · Allergies · SOS"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/tile_home_journey"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_obsidian_card"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_semibold"
+                                android:text="TRENDS"
+                                android:textColor="@color/obsidian_primary"
+                                android:textSize="10sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:fontFamily="@font/doto_semibold"
+                                android:text="Health Journey"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/tv_home_journey_sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/doto"
+                                android:maxLines="1"
+                                android:text="Biomarker trends"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/tile_home_medicines"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="5dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_obsidian_card"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical"
+                            android:padding="11dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_semibold"
+                                android:text="Medicines"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tv_home_meds_sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/doto"
+                                android:maxLines="1"
+                                android:text="Rx tracker"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="10.5sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/tile_home_visit"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginEnd="3dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_obsidian_card"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical"
+                            android:padding="11dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_semibold"
+                                android:text="Doctor Visit"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/doto"
+                                android:maxLines="1"
+                                android:text="Summary PDF"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="10.5sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/tile_home_checker"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_obsidian_card"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical"
+                            android:padding="11dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_semibold"
+                                android:text="Record Check"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tv_home_checker_sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/doto"
+                                android:maxLines="1"
+                                android:text="Audit records"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="10.5sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- ══════════════════════════════════════════
+                 SCREEN 1: HEALTH VAULT
+                 ══════════════════════════════════════════ -->
+            <LinearLayout
+                android:id="@+id/screen_vault"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="18dp"
+                android:paddingEnd="20dp"
+                android:visibility="gone">
+
+                <!-- Header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_semibold"
+                            android:letterSpacing="-0.02"
+                            android:text="Health Vault"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="26sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto"
+                            android:text="Organized privately on-device"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/btn_vault_trash"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_obsidian_pill_elevated"
+                        android:contentDescription="Recently deleted records"
+                        android:padding="10dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_sym_restore"
+                        android:tint="@color/obsidian_on_surface_variant" />
+
+                    <ImageButton
+                        android:id="@+id/btn_vault_add"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_obsidian_pill_elevated"
+                        android:contentDescription="Scan new record"
+                        android:padding="10dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_sym_add"
+                        android:tint="@color/obsidian_on_bg" />
+                </LinearLayout>
+
+                <!-- 4-Tile Rounded-Square Category Selector -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/vault_tab_all"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_obsidian_filter_selected"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_semibold"
+                            android:text="All"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tv_vault_count_all"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_medium"
+                            android:text="0"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/vault_tab_labs"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_obsidian_filter_unselected"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_semibold"
+                            android:text="Labs"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tv_vault_count_labs"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_medium"
+                            android:text="0"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/vault_tab_rx"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_obsidian_filter_unselected"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_semibold"
+                            android:text="Rx"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tv_vault_count_rx"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_medium"
+                            android:text="0"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/vault_tab_notes"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_obsidian_filter_unselected"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_semibold"
+                            android:text="Notes"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tv_vault_count_notes"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_medium"
+                            android:text="0"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Search Records Pill Field -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_obsidian_pill_surface"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_sym_search"
+                        android:tint="@color/obsidian_on_surface_variant" />
+
+                    <EditText
+                        android:id="@+id/et_vault_search"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:hint="Search reports, prescriptions, notes..."
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:textColor="@color/obsidian_on_bg"
+                        android:textColorHint="@color/obsidian_muted"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <!-- Inbox Organize Action Banner (only shown if 00_Inbox has files) -->
+                <LinearLayout
+                    android:id="@+id/btn_vault_organize_inbox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_obsidian_card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_sym_auto_awesome"
+                        android:tint="@color/obsidian_primary" />
+
+                    <TextView
+                        android:id="@+id/tv_vault_organize_label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/doto_semibold"
+                        android:text="Organize Inbox records with AI"
+                        android:textColor="@color/obsidian_primary"
+                        android:textSize="13sp" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_sym_chevron_right"
+                        android:tint="@color/obsidian_primary" />
+                </LinearLayout>
+
+                <!-- Recently Deleted Banner (shown when .vault_trash has recoverable files) -->
+                <LinearLayout
+                    android:id="@+id/btn_vault_recently_deleted"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_obsidian_card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_sym_restore"
+                        android:tint="@color/obsidian_secondary" />
+
+                    <TextView
+                        android:id="@+id/tv_vault_trash_label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/doto_semibold"
+                        android:text="Recently Deleted · Tap to restore"
+                        android:textColor="@color/obsidian_secondary"
+                        android:textSize="13sp" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_sym_chevron_right"
+                        android:tint="@color/obsidian_secondary" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_vault_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:gravity="center"
+                    android:text="No matching records found."
+                    android:textColor="@color/obsidian_on_surface_variant"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_vault_records"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_weight="1"
+                    android:clipToPadding="false"
+                    android:paddingBottom="96dp"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+            </LinearLayout>
+
+            <!-- ══════════════════════════════════════════
+                 SCREEN 2: AI DOCTOR CHAT (EMPTY + ACTIVE THREAD)
+                 ══════════════════════════════════════════ -->
+            <LinearLayout
+                android:id="@+id/screen_chat"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Reference-Matched Contextual Chat Header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#E608090C"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="20dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="10dp">
+
+                    <ImageButton
+                        android:id="@+id/btn_chat_back"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_obsidian_pill_elevated"
+                        android:contentDescription="Back to Home"
+                        android:padding="10dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_sym_arrow_back"
+                        android:tint="@color/obsidian_on_surface_variant" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/doto_semibold"
+                            android:maxLines="1"
+                            android:text="AI Doctor"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/tv_model_status"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/doto_medium"
+                            android:maxLines="1"
+                            android:text="Gemma 4 · On-device"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btn_chat_model_pill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_obsidian_pill_elevated"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp">
+
+                        <View
+                            android:id="@+id/chat_model_dot"
+                            android:layout_width="6dp"
+                            android:layout_height="6dp"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_obsidian_dot_emerald" />
+
+                        <TextView
+                            android:id="@+id/tv_chat_model_pill"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_medium"
+                            android:text="Gemma"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/btn_chat_more"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_obsidian_pill_elevated"
+                        android:contentDescription="Chat options and models"
+                        android:padding="10dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_sym_more_vert"
+                        android:tint="@color/obsidian_on_surface_variant" />
+                </LinearLayout>
+
+                <!-- Advanced Model Controls (toggled from Settings -> Developer Tools) -->
+                <LinearLayout
+                    android:id="@+id/ll_advanced_controls"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/obsidian_surface"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingTop="8dp"
+                    android:paddingRight="16dp"
+                    android:paddingBottom="8dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btn_download"
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_obsidian_pill_elevated"
+                            android:paddingLeft="12dp"
+                            android:paddingRight="12dp"
+                            android:text="Models"
+                            android:textAllCaps="false"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btn_load_model"
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_obsidian_pill_elevated"
+                            android:paddingLeft="12dp"
+                            android:paddingRight="12dp"
+                            android:text="Load"
+                            android:textAllCaps="false"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btn_unload_model"
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_obsidian_pill_elevated"
+                            android:paddingLeft="12dp"
+                            android:paddingRight="12dp"
+                            android:text="Unload"
+                            android:textAllCaps="false"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+
+                        <Button
+                            android:id="@+id/btn_stop"
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_obsidian_pill_elevated"
+                            android:paddingLeft="12dp"
+                            android:paddingRight="12dp"
+                            android:text="Stop"
+                            android:textAllCaps="false"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btn_select_model_file"
+                            android:layout_width="0dp"
+                            android:layout_height="32dp"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_obsidian_pill_elevated"
+                            android:paddingLeft="12dp"
+                            android:paddingRight="12dp"
+                            android:text="Select Model File"
+                            android:textAllCaps="false"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btn_browse_files"
+                            android:layout_width="0dp"
+                            android:layout_height="32dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_obsidian_pill_elevated"
+                            android:paddingLeft="12dp"
+                            android:paddingRight="12dp"
+                            android:text="Health Vault"
+                            android:textAllCaps="false"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@color/obsidian_outline" />
+                </LinearLayout>
+
+                <!-- Chat Empty State + Thread Host -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1">
+
+                    <!-- Empty State Content -->
+                    <ScrollView
+                        android:id="@+id/ll_empty_state"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fillViewport="true"
+                        android:visibility="visible">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingStart="20dp"
+                            android:paddingTop="24dp"
+                            android:paddingEnd="20dp"
+                            android:paddingBottom="24dp">
+
+                            <FrameLayout
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                android:background="@drawable/bg_obsidian_hero_card">
+
+                                <ImageView
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_sym_ecg_heart"
+                                    android:tint="@color/obsidian_primary" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:id="@+id/tv_chat_empty_headline"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:fontFamily="@font/doto_semibold"
+                                android:gravity="center"
+                                android:lineHeight="32sp"
+                                android:maxWidth="300dp"
+                                android:text="What would you like to check today?"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="26sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/doto"
+                                android:gravity="center"
+                                android:lineHeight="20sp"
+                                android:maxWidth="300dp"
+                                android:text="Ask about lab results, prescriptions, or symptoms. Your conversation stays on this phone."
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="14sp" />
+
+                        </LinearLayout>
+                    </ScrollView>
+
+                    <!-- Active Chat RecyclerView -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_chat"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipToPadding="false"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="12dp"
+                        android:scrollbars="vertical"
+                        android:visibility="gone"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                </FrameLayout>
+
+                <!-- Attached Image / Audio Strip -->
+                <HorizontalScrollView
+                    android:id="@+id/scroll_images"
+                    android:layout_width="match_parent"
+                    android:layout_height="84dp"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:layout_marginBottom="6dp"
+                    android:overScrollMode="never"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/ll_images_container"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <!-- Floating Pill ChatInputDock -->
+                <LinearLayout
+                    android:id="@+id/chat_input_dock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_obsidian_dock"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="6dp">
+
+                    <ImageButton
+                        android:id="@+id/btn_add_image"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_obsidian_pill_surface"
+                        android:contentDescription="Attach or scan document"
+                        android:padding="10dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_sym_attach_file"
+                        android:tint="@color/obsidian_on_surface_variant" />
+
+                    <EditText
+                        android:id="@+id/et_input"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:fontFamily="@font/doto"
+                        android:hint="Ask a question..."
+                        android:maxLines="3"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text=""
+                        android:textColor="@color/obsidian_on_bg"
+                        android:textColorHint="@color/obsidian_on_surface_variant"
+                        android:textSize="13sp" />
+
+                    <ImageButton
+                        android:id="@+id/btn_new_chat"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="2dp"
+                        android:background="@null"
+                        android:contentDescription="New chat"
+                        android:padding="6dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/icon_new_chat"
+                        android:tint="@color/obsidian_on_surface_variant" />
+
+                    <ImageButton
+                        android:id="@+id/btn_save_vault"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="@drawable/bg_obsidian_pill_surface"
+                        android:contentDescription="Save note directly to Health Vault"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_sym_bookmark_add"
+                        android:tint="@color/obsidian_primary" />
+
+                    <ImageButton
+                        android:id="@+id/btn_ask_doctor"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_obsidian_pill_white"
+                        android:contentDescription="Send message"
+                        android:padding="10dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_sym_arrow_upward"
+                        android:tint="@color/obsidian_bg" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- ══════════════════════════════════════════
+                 SCREEN 3: VOICE CONSULTATION
+                 ══════════════════════════════════════════ -->
+            <LinearLayout
+                android:id="@+id/screen_voice"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="20dp"
+                    android:paddingTop="16dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="10dp">
+
+                    <ImageButton
+                        android:id="@+id/btn_voice_back"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_obsidian_pill_elevated"
+                        android:contentDescription="Back to Home"
+                        android:padding="10dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_sym_arrow_back"
+                        android:tint="@color/obsidian_on_surface_variant" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_semibold"
+                            android:text="Record Consultation"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:id="@+id/tv_voice_asr_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_medium"
+                            android:text="Parakeet ASR"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Central Recording Stage -->
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:fillViewport="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingStart="20dp"
+                        android:paddingTop="16dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="16dp">
+
+                        <!-- Status Pill -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_obsidian_pill_surface"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="14dp"
+                            android:paddingTop="6dp"
+                            android:paddingEnd="14dp"
+                            android:paddingBottom="6dp">
+
+                            <View
+                                android:id="@+id/voice_status_dot"
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:layout_marginEnd="8dp"
+                                android:background="@drawable/bg_obsidian_dot_cyan" />
+
+                            <TextView
+                                android:id="@+id/tv_voice_status"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_semibold"
+                                android:text="Ready to record"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <!-- Concentric Acoustic Rings -->
+                        <FrameLayout
+                            android:layout_width="176dp"
+                            android:layout_height="176dp"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/bg_obsidian_pill_surface">
+
+                            <FrameLayout
+                                android:layout_width="128dp"
+                                android:layout_height="128dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/bg_obsidian_pill_elevated">
+
+                                <FrameLayout
+                                    android:layout_width="86dp"
+                                    android:layout_height="86dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_obsidian_scanner_frame">
+
+                                    <ImageView
+                                        android:layout_width="38dp"
+                                        android:layout_height="38dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_sym_mic"
+                                        android:tint="@color/obsidian_secondary" />
+                                </FrameLayout>
+                            </FrameLayout>
+                        </FrameLayout>
+
+                        <!-- Duration Display -->
+                        <TextView
+                            android:id="@+id/tv_voice_timer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="18dp"
+                            android:fontFamily="@font/doto_medium"
+                            android:text="00:00"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="40sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_voice_substatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/doto_semibold"
+                            android:text="Auto-transcribing on device"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="12sp" />
+
+                        <!-- Subtle 12-Bar Waveform -->
+                        <LinearLayout
+                            android:id="@+id/ll_voice_waveform"
+                            android:layout_width="280dp"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="18dp"
+                            android:background="@drawable/bg_obsidian_pill_surface"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <View android:layout_width="4dp" android:layout_height="14dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                            <View android:layout_width="4dp" android:layout_height="24dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                            <View android:layout_width="4dp" android:layout_height="18dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                            <View android:layout_width="4dp" android:layout_height="32dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                            <View android:layout_width="4dp" android:layout_height="20dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                            <View android:layout_width="4dp" android:layout_height="28dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                            <View android:layout_width="4dp" android:layout_height="14dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                            <View android:layout_width="4dp" android:layout_height="24dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                            <View android:layout_width="4dp" android:layout_height="32dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                            <View android:layout_width="4dp" android:layout_height="18dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                            <View android:layout_width="4dp" android:layout_height="24dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                            <View android:layout_width="4dp" android:layout_height="14dp" android:layout_marginHorizontal="3dp" android:background="@drawable/bg_obsidian_dot_cyan" />
+                        </LinearLayout>
+
+                        <!-- On-Device Transcript Preview Card -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="18dp"
+                            android:background="@drawable/bg_obsidian_card"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/doto_medium"
+                                    android:text="ON-DEVICE TRANSCRIPT"
+                                    android:textColor="@color/obsidian_secondary"
+                                    android:textSize="11sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_voice_transcript_engine"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/doto_medium"
+                                    android:text="PARAKEET ASR"
+                                    android:textColor="@color/obsidian_on_surface_variant"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tv_voice_transcript"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="@font/doto"
+                                android:lineSpacingExtra="3dp"
+                                android:text="Tap Record below to capture speech or import an audio clip. Parakeet ASR transcribes locally with zero cloud upload."
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textIsSelectable="true"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <!-- Privacy Note -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:src="@drawable/ic_sym_shield_lock"
+                                android:tint="@color/obsidian_primary" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:fontFamily="@font/doto_semibold"
+                                android:text="Processed on this device"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </ScrollView>
+
+                <!-- Recording Footer Controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#F2111319"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="28dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageButton
+                            android:id="@+id/btn_voice_stop"
+                            android:layout_width="54dp"
+                            android:layout_height="54dp"
+                            android:layout_marginEnd="20dp"
+                            android:background="@drawable/bg_obsidian_pill_elevated"
+                            android:contentDescription="Cancel or stop recording"
+                            android:padding="15dp"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_sym_stop"
+                            android:tint="@color/obsidian_error" />
+
+                        <ImageButton
+                            android:id="@+id/btn_voice_toggle"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:layout_marginEnd="20dp"
+                            android:background="@drawable/bg_obsidian_pill_white"
+                            android:contentDescription="Start or complete recording"
+                            android:padding="18dp"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_sym_mic"
+                            android:tint="@color/obsidian_bg" />
+
+                        <ImageButton
+                            android:id="@+id/btn_voice_import"
+                            android:layout_width="54dp"
+                            android:layout_height="54dp"
+                            android:background="@drawable/bg_obsidian_pill_elevated"
+                            android:contentDescription="Import audio file"
+                            android:padding="15dp"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_sym_folder_open"
+                            android:tint="@color/obsidian_on_surface_variant" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_voice_save_ask"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/doto_semibold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:stateListAnimator="@null"
+                        android:text="Save &amp; Ask AI Doctor"
+                        android:textAllCaps="false"
+                        android:textColor="@color/obsidian_on_bg"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/obsidian_surface_elevated"
+                        app:cornerRadius="24dp"
+                        app:icon="@drawable/ic_sym_save"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp"
+                        app:iconSize="18dp"
+                        app:iconTint="@color/obsidian_primary"
+                        app:strokeColor="@color/obsidian_outline"
+                        app:strokeWidth="1dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ══════════════════════════════════════════
+                 SCREEN 4: SETTINGS
+                 ══════════════════════════════════════════ -->
+            <ScrollView
+                android:id="@+id/screen_settings"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:paddingBottom="96dp"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/doto_semibold"
+                        android:letterSpacing="-0.02"
+                        android:text="Settings"
+                        android:textColor="@color/obsidian_on_bg"
+                        android:textSize="26sp" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="18dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:id="@+id/settings_status_dot"
+                            android:layout_width="8dp"
+                            android:layout_height="8dp"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_obsidian_dot_emerald" />
+
+                        <TextView
+                            android:id="@+id/tv_settings_model_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/doto_medium"
+                            android:text="On-device AI"
+                            android:textColor="@color/obsidian_on_surface_variant"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <!-- Group 1: Intelligence & Privacy -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_obsidian_card"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/row_settings_models"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="16dp">
+
+                            <FrameLayout
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_obsidian_pill_elevated">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_sym_memory"
+                                    android:tint="@color/obsidian_primary" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/doto_semibold"
+                                    android:text="AI Models"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_settings_ai_summary"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="Manage Gemma 4, OCR, ASR, Vision"
+                                    android:textColor="@color/obsidian_on_surface_variant"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_sym_chevron_right"
+                                android:tint="@color/obsidian_on_surface_variant" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/obsidian_outline" />
+
+                        <LinearLayout
+                            android:id="@+id/row_settings_privacy"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="top"
+                            android:orientation="horizontal"
+                            android:padding="16dp">
+
+                            <FrameLayout
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_obsidian_pill_elevated">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_sym_shield_lock"
+                                    android:tint="@color/obsidian_primary" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/doto_semibold"
+                                    android:text="On-device Privacy &amp; Hardware"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_settings_privacy_detail"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="Documents, voice notes, and AI inference never leave this phone."
+                                    android:textColor="@color/obsidian_on_surface_variant"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Group 2: Data, Voice & System -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_obsidian_card"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/row_settings_storage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="16dp">
+
+                            <FrameLayout
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_obsidian_pill_elevated">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_sym_storage"
+                                    android:tint="@color/obsidian_secondary" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/doto_semibold"
+                                    android:text="Storage &amp; Health Data"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_settings_storage_detail"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Calculating local storage..."
+                                    android:textColor="@color/obsidian_on_surface_variant"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_sym_chevron_right"
+                                android:tint="@color/obsidian_on_surface_variant" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/obsidian_outline" />
+
+                        <LinearLayout
+                            android:id="@+id/row_settings_voice"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="16dp">
+
+                            <FrameLayout
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_obsidian_pill_elevated">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_sym_record_voice"
+                                    android:tint="@color/obsidian_secondary" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/doto_semibold"
+                                    android:text="Voice &amp; Speech"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_settings_voice_detail"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Offline Parakeet ASR &amp; Android TTS"
+                                    android:textColor="@color/obsidian_on_surface_variant"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_sym_chevron_right"
+                                android:tint="@color/obsidian_on_surface_variant" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/obsidian_outline" />
+
+                        <LinearLayout
+                            android:id="@+id/row_settings_appearance"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="16dp">
+
+                            <FrameLayout
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_obsidian_pill_elevated">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_sym_palette"
+                                    android:tint="@color/obsidian_on_surface_variant" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/doto_semibold"
+                                    android:text="Appearance &amp; Developer Mode"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_settings_appearance_detail"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Clinical Obsidian · Tap to toggle model toolbar"
+                                    android:textColor="@color/obsidian_on_surface_variant"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_sym_chevron_right"
+                                android:tint="@color/obsidian_on_surface_variant" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/obsidian_outline" />
+
+                        <LinearLayout
+                            android:id="@+id/row_settings_permissions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="16dp">
+
+                            <FrameLayout
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_obsidian_pill_elevated">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_sym_verified_user"
+                                    android:tint="@color/obsidian_on_surface_variant" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/doto_semibold"
+                                    android:text="Permissions"
+                                    android:textColor="@color/obsidian_on_bg"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_settings_permissions_detail"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Camera, Microphone, Local Files"
+                                    android:textColor="@color/obsidian_on_surface_variant"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_sym_chevron_right"
+                                android:tint="@color/obsidian_on_surface_variant" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Group 3: System Prompt & About -->
+                    <LinearLayout
+                        android:id="@+id/row_settings_about"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_obsidian_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_obsidian_pill_elevated">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_sym_info"
+                                android:tint="@color/obsidian_on_surface_variant" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/doto_semibold"
+                                android:text="About &amp; System Prompt"
+                                android:textColor="@color/obsidian_on_bg"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:id="@+id/tv_settings_about_detail"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="v1.4.4 · LiteRT-LM 0.10.2 · Nexa SDK 0.0.24"
+                                android:textColor="@color/obsidian_on_surface_variant"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_sym_chevron_right"
+                            android:tint="@color/obsidian_on_surface_variant" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- ══════════════════════════════════════════
+                 FLOATING PILL BOTTOM NAVIGATION DOCK
+                 ══════════════════════════════════════════ -->
+            <LinearLayout
+                android:id="@+id/nav_dock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_obsidian_dock"
+                android:elevation="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="6dp">
+
+                <FrameLayout
+                    android:id="@+id/nav_home"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_obsidian_pill_white"
+                    android:clickable="true"
+                    android:contentDescription="Home"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/iv_nav_home"
+                        android:layout_width="21dp"
+                        android:layout_height="21dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_sym_home"
+                        android:tint="@color/obsidian_bg" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/nav_vault"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_obsidian_pill_surface"
+                    android:clickable="true"
+                    android:contentDescription="Health Vault"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/iv_nav_vault"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_sym_calendar"
+                        android:tint="@color/obsidian_on_surface_variant" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/nav_chat"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_obsidian_pill_surface"
+                    android:clickable="true"
+                    android:contentDescription="AI Doctor Chat"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/iv_nav_chat"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_sym_chat_bubble"
+                        android:tint="@color/obsidian_on_surface_variant" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/nav_settings"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_obsidian_pill_surface"
+                    android:clickable="true"
+                    android:contentDescription="Settings"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/iv_nav_settings"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_sym_settings"
+                        android:tint="@color/obsidian_on_surface_variant" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- LEGACY QUICK RECORD PANEL (hidden fallback) -->
+            <LinearLayout
+                android:id="@+id/bottom_panel"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_gravity="bottom"
+                android:background="@color/obsidian_surface"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="10dp"
+                    android:gravity="center_horizontal"
+                    android:text="Recording..."
+                    android:textColor="@color/obsidian_on_bg" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:paddingTop="8dp">
+
+                    <Button
+                        android:id="@+id/btn_audio_cancel"
+                        android:layout_width="0dp"
+                        android:layout_height="32dp"
+                        android:layout_marginLeft="16dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_obsidian_pill_elevated"
+                        android:text="Cancel"
+                        android:textAllCaps="false"
+                        android:textColor="@color/obsidian_on_bg"
+                        android:textSize="12sp" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2" />
+
+                    <Button
+                        android:id="@+id/btn_audio_done"
+                        android:layout_width="0dp"
+                        android:layout_height="32dp"
+                        android:layout_marginRight="16dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_send_accent"
+                        android:text="Done"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ══════════════════════════════════════════
+                 DOWNLOAD PROGRESS OVERLAY
+                 ══════════════════════════════════════════ -->
+            <LinearLayout
+                android:id="@+id/ll_downloading"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#E608090C"
+                android:clickable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="28dp"
+                android:visibility="gone"
+                tools:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_obsidian_card"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <ProgressBar
+                        android:id="@+id/pb_downloading"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:indeterminateTint="@color/obsidian_primary" />
+
+                    <TextView
+                        android:id="@+id/tv_download_progress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/doto_medium"
+                        android:gravity="center"
+                        android:text="Preparing model..."
+                        android:textColor="@color/obsidian_on_bg"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btn_cancel_download"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_obsidian_pill_elevated"
+                            android:paddingLeft="14dp"
+                            android:paddingRight="14dp"
+                            android:text="Cancel"
+                            android:textAllCaps="false"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btn_retry_download"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:layout_marginLeft="10dp"
+                            android:background="@drawable/bg_obsidian_pill_elevated"
+                            android:paddingLeft="14dp"
+                            android:paddingRight="14dp"
+                            android:text="Retry"
+                            android:textAllCaps="false"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btn_dismiss_download"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:layout_marginLeft="10dp"
+                            android:background="@drawable/bg_obsidian_pill_elevated"
+                            android:paddingLeft="14dp"
+                            android:paddingRight="14dp"
+                            android:text="Dismiss"
+                            android:textAllCaps="false"
+                            android:textColor="@color/obsidian_on_bg"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ══════════════════════════════════════════
+                 LOADING OVERLAY
+                 ══════════════════════════════════════════ -->
+            <LinearLayout
+                android:id="@+id/ll_loading"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#CC08090C"
+                android:clickable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="invisible"
+                tools:visibility="gone">
+
+                <ProgressBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:indeterminateTint="@color/obsidian_primary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/doto_medium"
+                    android:text="Loading model..."
+                    android:textColor="@color/obsidian_on_bg"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>

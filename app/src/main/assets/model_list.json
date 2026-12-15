@@ -1,0 +1,59 @@
+[
+  {
+    "id": "gemma4-e2b",
+    "displayName": "Gemma 4 E2B (Google AI Edge)",
+    "modelName": "gemma-4-E2B-it.litertlm",
+    "type": "litert-lm",
+    "versionCode": 1,
+    "pluginIds": 16,
+    "sizeGb": 2.58,
+    "modelUrl": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm"
+  },
+  {
+    "id": "Qwen3-4B-Instruct-NPU",
+    "displayName": "Qwen3-4B Instruct (Snapdragon NPU)",
+    "modelName": "Qwen3-4B-Instruct-2507",
+    "type": "chat",
+    "versionCode": 1,
+    "pluginIds": 273,
+    "baseUrl": "https://huggingface.co/NexaAI/Qwen3-4B-Instruct-2507-npu-mobile"
+  },
+  {
+    "id": "paddleocr-npu",
+    "displayName": "PaddleOCR",
+    "modelName": "paddleocr",
+    "type": "paddleocr",
+    "versionCode": 1,
+    "pluginIds": 273,
+    "baseUrl": "https://huggingface.co/NexaAI/paddleocr-npu-mobile"
+  },
+  {
+    "id": "OmniNeural-4B",
+    "displayName": "OmniNeural-4B Vision",
+    "modelName": "omni-neural",
+    "mmprojOrTokenName": "mmproj-omni-neural.gguf",
+    "mmprojOrTokenUrl": "mmproj-omni-neural.gguf",
+    "type": "multimodal",
+    "versionCode": 1,
+    "pluginIds": 273,
+    "baseUrl": "https://huggingface.co/NexaAI/OmniNeural-4B-mobile"
+  },
+  {
+    "id": "parakeet-tdt-npu",
+    "displayName": "Parakeet ASR",
+    "modelName": "parakeet-tdt-0.6b-v3-npu",
+    "type": "asr",
+    "versionCode": 1,
+    "pluginIds": 273,
+    "baseUrl": "https://huggingface.co/NexaAI/parakeet-tdt-0.6b-v3-npu-mobile"
+  },
+  {
+    "id": "embeddinggemma-npu",
+    "displayName": "EmbedGemma",
+    "modelName": "embeddinggemma-300m-npu",
+    "type": "embedder",
+    "versionCode": 1,
+    "pluginIds": 273,
+    "baseUrl": "https://huggingface.co/NexaAI/embeddinggemma-300m-npu-mobile"
+  }
+]

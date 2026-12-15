@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Health Passport — Dark Premium Palette -->
+    <color name="purple_200">#FF10B981</color>
+    <color name="purple_500">#FF10B981</color>
+    <color name="purple_700">#FF059669</color>
+    <color name="teal_200">#FF22D3EE</color>
+    <color name="teal_700">#FF0891B2</color>
+    <color name="black">#FF070707</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Surfaces -->
+    <color name="bg_normal">#FF070707</color>
+    <color name="bg_surface">#FF0D0D0D</color>
+    <color name="bg_card">#FF111111</color>
+    <color name="bg_input">#FF0F0F0F</color>
+    <color name="bg_elevated">#FF141414</color>
+
+    <!-- Text -->
+    <color name="font_black">#1F1F1F</color>
+    <color name="text_primary">#F2F2F2</color>
+    <color name="text_secondary">#808080</color>
+    <color name="text_tertiary">#4D4D4D</color>
+
+    <!-- Borders -->
+    <color name="border_subtle">#1A1A1A</color>
+    <color name="border_card">#1F1F1F</color>
+
+    <!-- Brand -->
+    <color name="health_green">#FF10B981</color>
+    <color name="health_dark">#FF070707</color>
+    <color name="health_accent">#FF22D3EE</color>
+    <color name="accent_green">#10B981</color>
+    <color name="accent_green_dim">#0D9668</color>
+
+    <!-- Messages -->
+    <color name="msg_user_bg">#1A1A1A</color>
+    <color name="msg_ai_bg">#0F0F0F</color>
+    <color name="msg_ai_border">#1A1A1A</color>
+
+    <!-- Status bar -->
+    <color name="status_bar">#FF050505</color>
+
+    <!-- Stitch Clinical Obsidian Palette Tokens -->
+    <color name="obsidian_bg">#08090C</color>
+    <color name="obsidian_on_bg">#F9FAFB</color>
+    <color name="obsidian_surface">#111319</color>
+    <color name="obsidian_surface_elevated">#171B24</color>
+    <color name="obsidian_surface_sheet">#0D0E12</color>
+    <color name="obsidian_on_surface_variant">#9CA3AF</color>
+    <color name="obsidian_muted">#6B7280</color>
+    <color name="obsidian_outline">#1F2430</color>
+    <color name="obsidian_primary">#10B981</color>
+    <color name="obsidian_on_primary">#002113</color>
+    <color name="obsidian_primary_container">#092A20</color>
+    <color name="obsidian_on_primary_container">#4EDEA3</color>
+    <color name="obsidian_secondary">#06B6D4</color>
+    <color name="obsidian_secondary_container">#0B252E</color>
+    <color name="obsidian_on_secondary_container">#67E8F9</color>
+    <color name="obsidian_user_bubble">#1E293B</color>
+    <color name="obsidian_error">#F87171</color>
+</resources>
