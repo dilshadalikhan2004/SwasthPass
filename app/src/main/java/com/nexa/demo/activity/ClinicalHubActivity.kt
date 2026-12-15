@@ -73,7 +73,7 @@ class ClinicalHubActivity : FragmentActivity() {
                 Toast.makeText(this, "Daily medication reminder enabled (09:00)", Toast.LENGTH_SHORT).show()
                 renderActiveTab()
             } else if (!granted) {
-                Toast.makeText(this, "Notification permission denied — reminder saved off", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Notification permission denied â€” reminder saved off", Toast.LENGTH_SHORT).show()
                 renderActiveTab()
             }
         }
@@ -131,7 +131,7 @@ class ClinicalHubActivity : FragmentActivity() {
             TAB_JOURNEY -> "Health Journey" to "Biomarker trends across dated reports"
             TAB_MEDICINES -> "Medicine Companion" to "Confirmed Rx schedules, plain guidance & reminders"
             TAB_VISIT -> "Doctor Visit Assistant" to "Appointment brief, questions & PDF export"
-            TAB_EMERGENCY -> "Emergency Health Card" to "Offline critical profile · Verified vs unverified clearly marked"
+            TAB_EMERGENCY -> "Emergency Health Card" to "Offline critical profile Â· Verified vs unverified clearly marked"
             else -> "Health Record Checker" to "Detect conflicts across prescriptions & reports"
         }
         tvTitle.text = title
@@ -150,15 +150,15 @@ class ClinicalHubActivity : FragmentActivity() {
         }
     }
 
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     // 1. HEALTH JOURNEY
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     private fun renderHealthJourney() {
         val journeys = HealthJourneyEngine.collectJourneys(healthVaultDir)
         val outOfRangeCount = journeys.count { it.hasOutOfRange }
 
         val summaryCard = createCard(if (outOfRangeCount > 0) "#F87171" else "#1F2430")
-        summaryCard.addView(makeHeading("${journeys.size} Tracked Biomarkers · $outOfRangeCount Flagged"))
+        summaryCard.addView(makeHeading("${journeys.size} Tracked Biomarkers Â· $outOfRangeCount Flagged"))
         summaryCard.addView(
             makeBody(
                 if (journeys.isEmpty()) {
@@ -185,10 +185,10 @@ class ClinicalHubActivity : FragmentActivity() {
                 gravity = Gravity.CENTER_VERTICAL
             }
             val titleView = TextView(this).apply {
-                text = "${journey.displayName} · ${journey.latestPoint.rawValue}"
+                text = "${journey.displayName} Â· ${journey.latestPoint.rawValue}"
                 setTextColor(Color.parseColor("#F9FAFB"))
                 textSize = 15f
-                typeface = ResourcesCompat.getFont(this@ClinicalHubActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
             topRow.addView(titleView)
@@ -231,8 +231,8 @@ class ClinicalHubActivity : FragmentActivity() {
                     setPadding(0, dp(6), 0, dp(6))
                 }
                 val info = TextView(this).apply {
-                    val refPart = if (pt.referenceRange.isNotBlank()) " · Ref ${pt.referenceRange}" else ""
-                    val vTag = if (pt.isVerifiedRecord) " · Verified" else ""
+                    val refPart = if (pt.referenceRange.isNotBlank()) " Â· Ref ${pt.referenceRange}" else ""
+                    val vTag = if (pt.isVerifiedRecord) " Â· Verified" else ""
                     text = "${pt.dateLabel}: ${pt.rawValue}$refPart$vTag\n${pt.sourceRelativePath}"
                     setTextColor(Color.parseColor("#9CA3AF"))
                     textSize = 11.5f
@@ -247,7 +247,7 @@ class ClinicalHubActivity : FragmentActivity() {
 
                 if (!pt.originalImagePath.isNullOrBlank() && File(pt.originalImagePath).exists()) {
                     val btnImg = makeSmallButton("Photo", "#4EDEA3", "#092A20") {
-                        showImageDialog(pt.originalImagePath, "${journey.displayName} · ${pt.dateLabel}")
+                        showImageDialog(pt.originalImagePath, "${journey.displayName} Â· ${pt.dateLabel}")
                     }.also {
                         (it.layoutParams as? LinearLayout.LayoutParams)?.marginStart = dp(6)
                     }
@@ -260,9 +260,9 @@ class ClinicalHubActivity : FragmentActivity() {
         }
     }
 
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     // 2. MEDICINE COMPANION
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     private fun renderMedicineCompanion() {
         val allMeds = MedicineCompanionEngine.syncAndLoadMedications(healthVaultDir, filesDir)
 
@@ -337,7 +337,7 @@ class ClinicalHubActivity : FragmentActivity() {
                 text = listOf(med.name, med.strength).filter { it.isNotBlank() }.joinToString(" ")
                 setTextColor(Color.parseColor("#F9FAFB"))
                 textSize = 15f
-                typeface = ResourcesCompat.getFont(this@ClinicalHubActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
             top.addView(title)
@@ -373,7 +373,7 @@ class ClinicalHubActivity : FragmentActivity() {
 
             if (!med.inconsistencyWarning.isNullOrBlank()) {
                 val warn = TextView(this).apply {
-                    text = "⚠ ${med.inconsistencyWarning}"
+                    text = "âš  ${med.inconsistencyWarning}"
                     setTextColor(Color.parseColor("#F87171"))
                     textSize = 12f
                     setPadding(0, dp(4), 0, dp(6))
@@ -546,9 +546,9 @@ class ClinicalHubActivity : FragmentActivity() {
         dlg.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(Color.parseColor("#10B981"))
     }
 
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     // 3. DOCTOR VISIT ASSISTANT
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     private fun renderDoctorVisitAssistant() {
         val winBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -602,7 +602,7 @@ class ClinicalHubActivity : FragmentActivity() {
             }
             row.addView(
                 TextView(this).apply {
-                    text = "• $c"
+                    text = "â€¢ $c"
                     setTextColor(Color.parseColor("#E5E7EB"))
                     textSize = 12.5f
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
@@ -666,7 +666,7 @@ class ClinicalHubActivity : FragmentActivity() {
                     }
                     startActivity(viewIntent)
                 } catch (_: Exception) {
-                    Toast.makeText(this, "No PDF viewer installed — use Share PDF", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "No PDF viewer installed â€” use Share PDF", Toast.LENGTH_SHORT).show()
                 }
             }
             .setPositiveButton("Share PDF") { _, _ ->
@@ -683,16 +683,16 @@ class ClinicalHubActivity : FragmentActivity() {
         dlg.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(Color.parseColor("#10B981"))
     }
 
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     // 4. EMERGENCY HEALTH CARD
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     private fun renderEmergencyCard() {
         val cardData = EmergencyHealthCardStore.loadCard(healthVaultDir, filesDir)
 
         val banner = createCard("#F87171")
         banner.addView(makeHeading("OFFLINE EMERGENCY HEALTH CARD"))
         banner.addView(
-            makeBody("Accessible directly from Home without internet. Items marked UNVERIFIED came from AI/Vault notes — confirm before relying on them clinically.")
+            makeBody("Accessible directly from Home without internet. Items marked UNVERIFIED came from AI/Vault notes â€” confirm before relying on them clinically.")
         )
         llContent.addView(banner)
 
@@ -805,7 +805,7 @@ class ClinicalHubActivity : FragmentActivity() {
             )
 
             row.addView(
-                makeSmallButton("×", "#F87171", "#2A1215") {
+                makeSmallButton("Ã—", "#F87171", "#2A1215") {
                     items.removeAt(idx)
                     onPersist()
                 }
@@ -839,21 +839,21 @@ class ClinicalHubActivity : FragmentActivity() {
         return card
     }
 
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     // 5. HEALTH RECORD CHECKER
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     private fun renderRecordChecker() {
         val issues = HealthRecordChecker.runAudit(healthVaultDir, filesDir)
         val openCount = issues.count { !it.isResolved }
 
         val summary = createCard(if (openCount > 0) "#F87171" else "#10B981")
-        summary.addView(makeHeading("$openCount Unresolved Issues · ${issues.size} Total Checked"))
+        summary.addView(makeHeading("$openCount Unresolved Issues Â· ${issues.size} Total Checked"))
         summary.addView(
             makeBody(
                 if (issues.isEmpty()) {
                     "No inconsistencies detected across your Health Vault prescriptions, labs, or patient records."
                 } else {
-                    "Conflicting prescriptions, lab units, or patient details are listed with exact source files. Swasthpass never silently picks one — please confirm how to resolve each."
+                    "Conflicting prescriptions, lab units, or patient details are listed with exact source files. Swasthpass never silently picks one â€” please confirm how to resolve each."
                 }
             )
         )
@@ -876,7 +876,7 @@ class ClinicalHubActivity : FragmentActivity() {
                     text = issue.title
                     setTextColor(Color.parseColor("#F9FAFB"))
                     textSize = 14.5f
-                    typeface = ResourcesCompat.getFont(this@ClinicalHubActivity, R.font.doto_semibold)
+                    typeface = android.graphics.Typeface.DEFAULT_BOLD
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
                 }
             )
@@ -951,9 +951,9 @@ class ClinicalHubActivity : FragmentActivity() {
         }
     }
 
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     // UI HELPERS
-    // ════════════════════════════════════════════════════════════════
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     private fun createCard(borderHex: String = "#1F2430"): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(dp(14), dp(14), dp(14), dp(14))
@@ -978,7 +978,7 @@ class ClinicalHubActivity : FragmentActivity() {
         if (items.isEmpty()) {
             card.addView(makeBody(emptyText))
         } else {
-            card.addView(makeBody(items.joinToString("\n") { "• $it" }))
+            card.addView(makeBody(items.joinToString("\n") { "â€¢ $it" }))
         }
         return card
     }
@@ -987,7 +987,7 @@ class ClinicalHubActivity : FragmentActivity() {
         this.text = text
         setTextColor(Color.parseColor("#F9FAFB"))
         textSize = 14f
-        typeface = ResourcesCompat.getFont(this@ClinicalHubActivity, R.font.doto_semibold)
+        typeface = android.graphics.Typeface.DEFAULT_BOLD
         setPadding(0, 0, 0, dp(4))
     }
 
@@ -1010,7 +1010,7 @@ class ClinicalHubActivity : FragmentActivity() {
         this.text = text
         setTextColor(Color.parseColor(fgHex))
         textSize = 10f
-        typeface = ResourcesCompat.getFont(this@ClinicalHubActivity, R.font.doto_medium)
+        typeface = android.graphics.Typeface.DEFAULT_BOLD
         setPadding(dp(8), dp(3), dp(8), dp(3))
         background = GradientDrawable().apply {
             setColor(Color.parseColor(bgHex))
@@ -1022,7 +1022,7 @@ class ClinicalHubActivity : FragmentActivity() {
         text = label
         setTextColor(Color.parseColor(fg))
         textSize = 11f
-        typeface = ResourcesCompat.getFont(this@ClinicalHubActivity, R.font.doto_semibold)
+        typeface = android.graphics.Typeface.DEFAULT_BOLD
         setPadding(dp(10), dp(6), dp(10), dp(6))
         background = GradientDrawable().apply {
             setColor(Color.parseColor(bg))
@@ -1039,7 +1039,7 @@ class ClinicalHubActivity : FragmentActivity() {
         setTextColor(Color.parseColor(fg))
         textSize = 13f
         isAllCaps = false
-        typeface = ResourcesCompat.getFont(this@ClinicalHubActivity, R.font.doto_semibold)
+        typeface = android.graphics.Typeface.DEFAULT_BOLD
         stateListAnimator = null
         background = GradientDrawable().apply {
             setColor(Color.parseColor(bg))

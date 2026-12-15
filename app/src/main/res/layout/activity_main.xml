@@ -53,9 +53,9 @@
                     android:visibility="gone" />
             </LinearLayout>
 
-            <!-- ══════════════════════════════════════════
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                  SCREEN 0: HOME DASHBOARD
-                 ══════════════════════════════════════════ -->
+                 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
             <ScrollView
                 android:id="@+id/screen_home"
                 android:layout_width="match_parent"
@@ -118,9 +118,9 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:ellipsize="end"
-                                android:fontFamily="@font/doto_medium"
+                                android:fontFamily="sans-serif-medium"
                                 android:maxLines="1"
-                                android:text="On-device AI · Ready"
+                                android:text="On-device AI Â· Ready"
                                 android:textColor="@color/obsidian_on_surface_variant"
                                 android:textSize="11sp" />
                         </LinearLayout>
@@ -159,7 +159,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
                                 android:layout_marginBottom="4dp"
-                                android:fontFamily="@font/doto"
+                                android:fontFamily="sans-serif"
                                 android:text="records"
                                 android:textColor="@color/obsidian_on_surface_variant"
                                 android:textSize="14sp" />
@@ -170,7 +170,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginBottom="4dp"
                                 android:layout_weight="1"
-                                android:fontFamily="@font/doto_medium"
+                                android:fontFamily="sans-serif-medium"
                                 android:gravity="end"
                                 android:text="VAULT PULSE"
                                 android:textColor="@color/obsidian_primary"
@@ -183,9 +183,9 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:ellipsize="end"
-                            android:fontFamily="@font/doto"
+                            android:fontFamily="sans-serif"
                             android:maxLines="1"
-                            android:text="Reading vault records…"
+                            android:text="Reading vault recordsâ€¦"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="11sp" />
 
@@ -206,9 +206,9 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:fontFamily="@font/doto_medium"
+                                android:fontFamily="sans-serif-medium"
                                 android:gravity="center"
-                                android:text="Systems · 0"
+                                android:text="Systems Â· 0"
                                 android:textColor="@color/obsidian_on_surface_variant"
                                 android:textSize="11sp" />
 
@@ -217,9 +217,9 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:fontFamily="@font/doto_medium"
+                                android:fontFamily="sans-serif-medium"
                                 android:gravity="center"
-                                android:text="Rx · 0"
+                                android:text="Rx Â· 0"
                                 android:textColor="@color/obsidian_on_surface_variant"
                                 android:textSize="11sp" />
 
@@ -228,9 +228,9 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:fontFamily="@font/doto_medium"
+                                android:fontFamily="sans-serif-medium"
                                 android:gravity="center"
-                                android:text="Timeline · 0"
+                                android:text="Timeline Â· 0"
                                 android:textColor="@color/obsidian_on_surface_variant"
                                 android:textSize="11sp" />
 
@@ -239,9 +239,9 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:fontFamily="@font/doto_medium"
+                                android:fontFamily="sans-serif-medium"
                                 android:gravity="center"
-                                android:text="Inbox · 0"
+                                android:text="Inbox Â· 0"
                                 android:textColor="@color/obsidian_on_surface_variant"
                                 android:textSize="11sp" />
                         </LinearLayout>
@@ -278,7 +278,7 @@
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
-                                    android:fontFamily="@font/doto_semibold"
+                                    android:fontFamily="sans-serif-medium"
                                     android:text="Local files"
                                     android:textColor="@color/obsidian_on_surface_variant"
                                     android:textSize="11sp" />
@@ -342,7 +342,7 @@
                             <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:gravity="center"
                                 android:text="Health Vault"
                                 android:textColor="@color/obsidian_on_surface_variant"
@@ -373,7 +373,7 @@
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
-                                    android:fontFamily="@font/doto_semibold"
+                                    android:fontFamily="sans-serif-medium"
                                     android:text="OCR ready"
                                     android:textColor="@color/obsidian_on_bg"
                                     android:textSize="11sp" />
@@ -443,7 +443,7 @@
                             <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:gravity="center"
                                 android:text="Quick Scan"
                                 android:textColor="@color/obsidian_on_bg"
@@ -476,10 +476,10 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:ellipsize="end"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:gravity="center"
                                 android:maxLines="1"
-                                android:text="Gemma 4 · Local"
+                                android:text="Gemma 4 Â· Local"
                                 android:textColor="@color/obsidian_on_surface_variant"
                                 android:textSize="11sp" />
 
@@ -508,7 +508,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="8dp"
                                     android:background="@drawable/bg_obsidian_pill_surface"
-                                    android:fontFamily="@font/doto_semibold"
+                                    android:fontFamily="sans-serif-medium"
                                     android:paddingStart="10dp"
                                     android:paddingTop="3dp"
                                     android:paddingEnd="10dp"
@@ -521,7 +521,7 @@
                             <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:gravity="center"
                                 android:text="AI Assistant"
                                 android:textColor="@color/obsidian_on_bg"
@@ -546,10 +546,10 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:ellipsize="end"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:gravity="center"
                                 android:maxLines="1"
-                                android:text="Parakeet · Local"
+                                android:text="Parakeet Â· Local"
                                 android:textColor="@color/obsidian_on_bg"
                                 android:textSize="11sp" />
 
@@ -575,7 +575,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="8dp"
                                     android:background="@drawable/bg_obsidian_pill_surface"
-                                    android:fontFamily="@font/doto_semibold"
+                                    android:fontFamily="sans-serif-medium"
                                     android:paddingStart="10dp"
                                     android:paddingTop="3dp"
                                     android:paddingEnd="10dp"
@@ -588,7 +588,7 @@
                             <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:gravity="center"
                                 android:text="Voice Note"
                                 android:textColor="@color/obsidian_on_bg"
@@ -602,7 +602,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:layout_marginBottom="8dp"
-                        android:fontFamily="@font/doto_semibold"
+                        android:fontFamily="sans-serif-medium"
                         android:letterSpacing="0.06"
                         android:text="CARE &amp; INSIGHTS"
                         android:textColor="@color/obsidian_on_surface_variant"
@@ -628,7 +628,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="OFFLINE"
                                 android:textColor="@color/obsidian_error"
                                 android:textSize="10sp" />
@@ -637,7 +637,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="Emergency Card"
                                 android:textColor="@color/obsidian_on_bg"
                                 android:textSize="13sp" />
@@ -648,9 +648,9 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:ellipsize="end"
-                                android:fontFamily="@font/doto"
+                                android:fontFamily="sans-serif"
                                 android:maxLines="1"
-                                android:text="Blood · Allergies · SOS"
+                                android:text="Blood Â· Allergies Â· SOS"
                                 android:textColor="@color/obsidian_on_surface_variant"
                                 android:textSize="11sp" />
                         </LinearLayout>
@@ -670,7 +670,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="TRENDS"
                                 android:textColor="@color/obsidian_primary"
                                 android:textSize="10sp" />
@@ -679,7 +679,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="Health Journey"
                                 android:textColor="@color/obsidian_on_bg"
                                 android:textSize="13sp" />
@@ -690,7 +690,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:ellipsize="end"
-                                android:fontFamily="@font/doto"
+                                android:fontFamily="sans-serif"
                                 android:maxLines="1"
                                 android:text="Biomarker trends"
                                 android:textColor="@color/obsidian_on_surface_variant"
@@ -719,7 +719,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="Medicines"
                                 android:textColor="@color/obsidian_on_bg"
                                 android:textSize="12sp" />
@@ -730,7 +730,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:ellipsize="end"
-                                android:fontFamily="@font/doto"
+                                android:fontFamily="sans-serif"
                                 android:maxLines="1"
                                 android:text="Rx tracker"
                                 android:textColor="@color/obsidian_on_surface_variant"
@@ -753,7 +753,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="Doctor Visit"
                                 android:textColor="@color/obsidian_on_bg"
                                 android:textSize="12sp" />
@@ -763,7 +763,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:ellipsize="end"
-                                android:fontFamily="@font/doto"
+                                android:fontFamily="sans-serif"
                                 android:maxLines="1"
                                 android:text="Summary PDF"
                                 android:textColor="@color/obsidian_on_surface_variant"
@@ -785,7 +785,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="Record Check"
                                 android:textColor="@color/obsidian_on_bg"
                                 android:textSize="12sp" />
@@ -796,7 +796,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:ellipsize="end"
-                                android:fontFamily="@font/doto"
+                                android:fontFamily="sans-serif"
                                 android:maxLines="1"
                                 android:text="Audit records"
                                 android:textColor="@color/obsidian_on_surface_variant"
@@ -807,9 +807,9 @@
                 </LinearLayout>
             </ScrollView>
 
-            <!-- ══════════════════════════════════════════
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                  SCREEN 1: HEALTH VAULT
-                 ══════════════════════════════════════════ -->
+                 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
             <LinearLayout
                 android:id="@+id/screen_vault"
                 android:layout_width="match_parent"
@@ -846,7 +846,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto"
+                            android:fontFamily="sans-serif"
                             android:text="Organized privately on-device"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="12sp" />
@@ -899,7 +899,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto_semibold"
+                            android:fontFamily="sans-serif-medium"
                             android:text="All"
                             android:textColor="@color/obsidian_on_bg"
                             android:textSize="12sp" />
@@ -908,7 +908,7 @@
                             android:id="@+id/tv_vault_count_all"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto_medium"
+                            android:fontFamily="sans-serif-medium"
                             android:text="0"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="11sp" />
@@ -931,7 +931,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto_semibold"
+                            android:fontFamily="sans-serif-medium"
                             android:text="Labs"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="12sp" />
@@ -940,7 +940,7 @@
                             android:id="@+id/tv_vault_count_labs"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto_medium"
+                            android:fontFamily="sans-serif-medium"
                             android:text="0"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="11sp" />
@@ -963,7 +963,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto_semibold"
+                            android:fontFamily="sans-serif-medium"
                             android:text="Rx"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="12sp" />
@@ -972,7 +972,7 @@
                             android:id="@+id/tv_vault_count_rx"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto_medium"
+                            android:fontFamily="sans-serif-medium"
                             android:text="0"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="11sp" />
@@ -994,7 +994,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto_semibold"
+                            android:fontFamily="sans-serif-medium"
                             android:text="Notes"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="12sp" />
@@ -1003,7 +1003,7 @@
                             android:id="@+id/tv_vault_count_notes"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto_medium"
+                            android:fontFamily="sans-serif-medium"
                             android:text="0"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="11sp" />
@@ -1069,7 +1069,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:fontFamily="@font/doto_semibold"
+                        android:fontFamily="sans-serif-medium"
                         android:text="Organize Inbox records with AI"
                         android:textColor="@color/obsidian_primary"
                         android:textSize="13sp" />
@@ -1107,8 +1107,8 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:fontFamily="@font/doto_semibold"
-                        android:text="Recently Deleted · Tap to restore"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Recently Deleted Â· Tap to restore"
                         android:textColor="@color/obsidian_secondary"
                         android:textSize="13sp" />
 
@@ -1141,9 +1141,9 @@
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
             </LinearLayout>
 
-            <!-- ══════════════════════════════════════════
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                  SCREEN 2: AI DOCTOR CHAT (EMPTY + ACTIVE THREAD)
-                 ══════════════════════════════════════════ -->
+                 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
             <LinearLayout
                 android:id="@+id/screen_chat"
                 android:layout_width="match_parent"
@@ -1186,7 +1186,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
-                            android:fontFamily="@font/doto_semibold"
+                            android:fontFamily="sans-serif-medium"
                             android:maxLines="1"
                             android:text="AI Doctor"
                             android:textColor="@color/obsidian_on_bg"
@@ -1197,9 +1197,9 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
-                            android:fontFamily="@font/doto_medium"
+                            android:fontFamily="sans-serif-medium"
                             android:maxLines="1"
-                            android:text="Gemma 4 · On-device"
+                            android:text="Gemma 4 Â· On-device"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -1228,7 +1228,7 @@
                             android:id="@+id/tv_chat_model_pill"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto_medium"
+                            android:fontFamily="sans-serif-medium"
                             android:text="Gemma"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="11sp" />
@@ -1415,7 +1415,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
-                                android:fontFamily="@font/doto"
+                                android:fontFamily="sans-serif"
                                 android:gravity="center"
                                 android:lineHeight="20sp"
                                 android:maxWidth="300dp"
@@ -1490,7 +1490,7 @@
                         android:layout_marginEnd="4dp"
                         android:layout_weight="1"
                         android:background="@null"
-                        android:fontFamily="@font/doto"
+                        android:fontFamily="sans-serif"
                         android:hint="Ask a question..."
                         android:maxLines="3"
                         android:paddingTop="6dp"
@@ -1538,9 +1538,9 @@
 
             </LinearLayout>
 
-            <!-- ══════════════════════════════════════════
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                  SCREEN 3: VOICE CONSULTATION
-                 ══════════════════════════════════════════ -->
+                 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
             <LinearLayout
                 android:id="@+id/screen_voice"
                 android:layout_width="match_parent"
@@ -1589,7 +1589,7 @@
                             android:id="@+id/tv_voice_asr_status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto_medium"
+                            android:fontFamily="sans-serif-medium"
                             android:text="Parakeet ASR"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="11sp" />
@@ -1636,7 +1636,7 @@
                                 android:id="@+id/tv_voice_status"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="Ready to record"
                                 android:textColor="@color/obsidian_on_bg"
                                 android:textSize="12sp" />
@@ -1688,7 +1688,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:fontFamily="@font/doto_semibold"
+                            android:fontFamily="sans-serif-medium"
                             android:text="Auto-transcribing on device"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="12sp" />
@@ -1737,7 +1737,7 @@
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
-                                    android:fontFamily="@font/doto_medium"
+                                    android:fontFamily="sans-serif-medium"
                                     android:text="ON-DEVICE TRANSCRIPT"
                                     android:textColor="@color/obsidian_secondary"
                                     android:textSize="11sp" />
@@ -1746,7 +1746,7 @@
                                     android:id="@+id/tv_voice_transcript_engine"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/doto_medium"
+                                    android:fontFamily="sans-serif-medium"
                                     android:text="PARAKEET ASR"
                                     android:textColor="@color/obsidian_on_surface_variant"
                                     android:textSize="11sp" />
@@ -1757,7 +1757,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
-                                android:fontFamily="@font/doto"
+                                android:fontFamily="sans-serif"
                                 android:lineSpacingExtra="3dp"
                                 android:text="Tap Record below to capture speech or import an audio clip. Parakeet ASR transcribes locally with zero cloud upload."
                                 android:textColor="@color/obsidian_on_surface_variant"
@@ -1783,7 +1783,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="Processed on this device"
                                 android:textColor="@color/obsidian_on_surface_variant"
                                 android:textSize="12sp" />
@@ -1849,7 +1849,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:layout_marginTop="14dp"
-                        android:fontFamily="@font/doto_semibold"
+                        android:fontFamily="sans-serif-medium"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:stateListAnimator="@null"
@@ -1869,9 +1869,9 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- ══════════════════════════════════════════
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                  SCREEN 4: SETTINGS
-                 ══════════════════════════════════════════ -->
+                 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
             <ScrollView
                 android:id="@+id/screen_settings"
                 android:layout_width="match_parent"
@@ -1918,7 +1918,7 @@
                             android:id="@+id/tv_settings_model_status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/doto_medium"
+                            android:fontFamily="sans-serif-medium"
                             android:text="On-device AI"
                             android:textColor="@color/obsidian_on_surface_variant"
                             android:textSize="11sp" />
@@ -1964,7 +1964,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/doto_semibold"
+                                    android:fontFamily="sans-serif-medium"
                                     android:text="AI Models"
                                     android:textColor="@color/obsidian_on_bg"
                                     android:textSize="16sp" />
@@ -2025,7 +2025,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/doto_semibold"
+                                    android:fontFamily="sans-serif-medium"
                                     android:text="On-device Privacy &amp; Hardware"
                                     android:textColor="@color/obsidian_on_bg"
                                     android:textSize="16sp" />
@@ -2083,7 +2083,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/doto_semibold"
+                                    android:fontFamily="sans-serif-medium"
                                     android:text="Storage &amp; Health Data"
                                     android:textColor="@color/obsidian_on_bg"
                                     android:textSize="16sp" />
@@ -2142,7 +2142,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/doto_semibold"
+                                    android:fontFamily="sans-serif-medium"
                                     android:text="Voice &amp; Speech"
                                     android:textColor="@color/obsidian_on_bg"
                                     android:textSize="16sp" />
@@ -2201,7 +2201,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/doto_semibold"
+                                    android:fontFamily="sans-serif-medium"
                                     android:text="Appearance &amp; Developer Mode"
                                     android:textColor="@color/obsidian_on_bg"
                                     android:textSize="16sp" />
@@ -2210,7 +2210,7 @@
                                     android:id="@+id/tv_settings_appearance_detail"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Clinical Obsidian · Tap to toggle model toolbar"
+                                    android:text="Clinical Obsidian Â· Tap to toggle model toolbar"
                                     android:textColor="@color/obsidian_on_surface_variant"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -2260,7 +2260,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/doto_semibold"
+                                    android:fontFamily="sans-serif-medium"
                                     android:text="Permissions"
                                     android:textColor="@color/obsidian_on_bg"
                                     android:textSize="16sp" />
@@ -2318,7 +2318,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/doto_semibold"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="About &amp; System Prompt"
                                 android:textColor="@color/obsidian_on_bg"
                                 android:textSize="16sp" />
@@ -2327,7 +2327,7 @@
                                 android:id="@+id/tv_settings_about_detail"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="v1.4.4 · LiteRT-LM 0.10.2 · Nexa SDK 0.0.24"
+                                android:text="v1.4.4 Â· LiteRT-LM 0.10.2 Â· Nexa SDK 0.0.24"
                                 android:textColor="@color/obsidian_on_surface_variant"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -2341,9 +2341,9 @@
                 </LinearLayout>
             </ScrollView>
 
-            <!-- ══════════════════════════════════════════
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                  FLOATING PILL BOTTOM NAVIGATION DOCK
-                 ══════════════════════════════════════════ -->
+                 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
             <LinearLayout
                 android:id="@+id/nav_dock"
                 android:layout_width="wrap_content"
@@ -2486,9 +2486,9 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- ══════════════════════════════════════════
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                  DOWNLOAD PROGRESS OVERLAY
-                 ══════════════════════════════════════════ -->
+                 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
             <LinearLayout
                 android:id="@+id/ll_downloading"
                 android:layout_width="match_parent"
@@ -2520,7 +2520,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:fontFamily="@font/doto_medium"
+                        android:fontFamily="sans-serif-medium"
                         android:gravity="center"
                         android:text="Preparing model..."
                         android:textColor="@color/obsidian_on_bg"
@@ -2573,9 +2573,9 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- ══════════════════════════════════════════
+            <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                  LOADING OVERLAY
-                 ══════════════════════════════════════════ -->
+                 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
             <LinearLayout
                 android:id="@+id/ll_loading"
                 android:layout_width="match_parent"
@@ -2597,7 +2597,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:fontFamily="@font/doto_medium"
+                    android:fontFamily="sans-serif-medium"
                     android:text="Loading model..."
                     android:textColor="@color/obsidian_on_bg"
                     android:textSize="13sp" />

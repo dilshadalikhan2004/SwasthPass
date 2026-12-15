@@ -15,5 +15,5 @@
         android:text="Profile data"
         android:textColor="@color/text_tertiary"
         android:textSize="12sp"
-        android:fontFamily="@font/doto" />
+        android:fontFamily="sans-serif" />
 </LinearLayout>

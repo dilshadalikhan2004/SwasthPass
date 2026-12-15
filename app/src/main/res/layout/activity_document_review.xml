@@ -53,8 +53,8 @@
                 android:layout_marginTop="2dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:fontFamily="@font/doto_medium"
-                android:text="Document Type · Tap to change"
+                android:fontFamily="sans-serif-medium"
+                android:text="Document Type Â· Tap to change"
                 android:textColor="@color/obsidian_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -64,7 +64,7 @@
             android:layout_width="wrap_content"
             android:layout_height="36dp"
             android:background="@drawable/bg_obsidian_pill_elevated"
-            android:fontFamily="@font/doto_semibold"
+            android:fontFamily="sans-serif-medium"
             android:minWidth="0dp"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
@@ -104,8 +104,8 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="@font/doto_medium"
-                android:text="Original Scan · Pinch to zoom"
+                android:fontFamily="sans-serif-medium"
+                android:text="Original Scan Â· Pinch to zoom"
                 android:textColor="@color/obsidian_on_surface_variant"
                 android:textSize="11sp" />
 
@@ -116,7 +116,7 @@
                 android:layout_marginEnd="12dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:fontFamily="@font/doto_semibold"
+                android:fontFamily="sans-serif-medium"
                 android:text="Reset Zoom"
                 android:textColor="@color/obsidian_secondary"
                 android:textSize="11sp" />
@@ -127,7 +127,7 @@
                 android:layout_height="wrap_content"
                 android:clickable="true"
                 android:focusable="true"
-                android:fontFamily="@font/doto_semibold"
+                android:fontFamily="sans-serif-medium"
                 android:text="Hide"
                 android:textColor="@color/obsidian_on_surface_variant"
                 android:textSize="11sp" />
@@ -188,7 +188,7 @@
                     android:id="@+id/tv_review_status_banner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/doto_semibold"
+                    android:fontFamily="sans-serif-medium"
                     android:text="Review extracted details"
                     android:textColor="@color/obsidian_on_bg"
                     android:textSize="14sp" />
@@ -198,7 +198,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:fontFamily="@font/doto"
+                    android:fontFamily="sans-serif"
                     android:textColor="@color/obsidian_secondary"
                     android:textSize="12sp"
                     android:visibility="gone" />
@@ -209,7 +209,7 @@
                     android:layout_height="36dp"
                     android:layout_marginTop="10dp"
                     android:background="@drawable/bg_obsidian_pill_elevated"
-                    android:fontFamily="@font/doto_semibold"
+                    android:fontFamily="sans-serif-medium"
                     android:minWidth="0dp"
                     android:paddingStart="14dp"
                     android:paddingEnd="14dp"
@@ -244,7 +244,7 @@
             android:id="@+id/btn_save_verified"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:fontFamily="@font/doto_semibold"
+            android:fontFamily="sans-serif-medium"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:stateListAnimator="@null"

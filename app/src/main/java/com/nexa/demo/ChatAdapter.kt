@@ -175,9 +175,9 @@ class ChatAdapter(
                     }
                     val label = TextView(itemView.context).apply {
                         text = "Source: $sourceRelPath"
-                        setTextColor(Color.parseColor("#9CA3AF"))
-                        textSize = 11f
-                        typeface = ResourcesCompat.getFont(itemView.context, R.font.doto_medium)
+                        setTextColor(Color.parseColor("#B8C0CC"))
+                        textSize = 11.5f
+                        typeface = android.graphics.Typeface.DEFAULT_BOLD
                     }
                     pill.addView(icon)
                     pill.addView(label)

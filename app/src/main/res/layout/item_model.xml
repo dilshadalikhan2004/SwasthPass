@@ -13,7 +13,7 @@
         android:padding="14dp"
         android:textSize="13sp"
         android:letterSpacing="-0.01"
-        android:fontFamily="@font/doto"
+        android:fontFamily="sans-serif"
         android:textColor="@color/text_primary"
         tools:text="test" />
 

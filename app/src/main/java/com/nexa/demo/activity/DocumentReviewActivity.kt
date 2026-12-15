@@ -143,7 +143,7 @@ class DocumentReviewActivity : AppCompatActivity() {
             val pill = TextView(this).apply {
                 text = "Page $pageNum"
                 textSize = 11f
-                typeface = ResourcesCompat.getFont(this@DocumentReviewActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 setPadding(dp(10), dp(4), dp(10), dp(4))
                 val lp = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -171,9 +171,9 @@ class DocumentReviewActivity : AppCompatActivity() {
         if (!file.exists()) return
         currentPageNumber = idx + 1
         binding.tvPreviewLabel.text = if (pageImagePaths.size > 1) {
-            "Original Scan (Page $currentPageNumber/${pageImagePaths.size}) · Pinch to zoom"
+            "Original Scan (Page $currentPageNumber/${pageImagePaths.size}) Â· Pinch to zoom"
         } else {
-            "Original Scan · Pinch to zoom"
+            "Original Scan Â· Pinch to zoom"
         }
 
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -207,9 +207,9 @@ class DocumentReviewActivity : AppCompatActivity() {
 
     private fun renderReviewUi() {
         binding.tvReviewTypePill.text = if (docTypeUncertain) {
-            "${selectedDocType.displayName} (Confirm type ▾)"
+            "${selectedDocType.displayName} (Confirm type â–¾)"
         } else {
-            "${selectedDocType.displayName} ▾"
+            "${selectedDocType.displayName} â–¾"
         }
 
         val remainingRequired = DocumentReviewState.remainingRequiredReviewCount(validatedDoc)
@@ -230,7 +230,7 @@ class DocumentReviewActivity : AppCompatActivity() {
 
         if (validatedDoc.structuralWarnings.isNotEmpty()) {
             binding.tvReviewWarnings.visibility = View.VISIBLE
-            binding.tvReviewWarnings.text = validatedDoc.structuralWarnings.joinToString("\n• ", prefix = "• ")
+            binding.tvReviewWarnings.text = validatedDoc.structuralWarnings.joinToString("\nâ€¢ ", prefix = "â€¢ ")
         } else {
             binding.tvReviewWarnings.visibility = View.GONE
         }
@@ -259,7 +259,7 @@ class DocumentReviewActivity : AppCompatActivity() {
                 text = sectionName
                 setTextColor(Color.parseColor("#9CA3AF"))
                 textSize = 12f
-                typeface = ResourcesCompat.getFont(this@DocumentReviewActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 setPadding(dp(2), dp(8), dp(2), dp(6))
             }
             container.addView(tvSection)
@@ -304,7 +304,7 @@ class DocumentReviewActivity : AppCompatActivity() {
             text = field.label
             setTextColor(Color.parseColor("#9CA3AF"))
             textSize = 11f
-            typeface = ResourcesCompat.getFont(this@DocumentReviewActivity, R.font.doto_medium)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
         val statusColor = when {
@@ -318,7 +318,7 @@ class DocumentReviewActivity : AppCompatActivity() {
             text = DocumentReviewState.userFriendlyStatusLabel(field)
             setTextColor(Color.parseColor(statusColor))
             textSize = 11f
-            typeface = ResourcesCompat.getFont(this@DocumentReviewActivity, R.font.doto_semibold)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
         }
         topRow.addView(tvLabel)
         topRow.addView(tvBadge)
@@ -327,7 +327,7 @@ class DocumentReviewActivity : AppCompatActivity() {
         // Effective value
         val displayVal = when {
             field.verificationStatus == ExtractionValidator.VerificationStatus.USER_REJECTED -> "(Excluded by you)"
-            field.effectiveValue.isBlank() -> "(Missing — tap Edit to enter)"
+            field.effectiveValue.isBlank() -> "(Missing â€” tap Edit to enter)"
             else -> field.effectiveValue
         }
         val tvValue = TextView(this).apply {
@@ -339,7 +339,7 @@ class DocumentReviewActivity : AppCompatActivity() {
                 )
             )
             textSize = 15f
-            typeface = ResourcesCompat.getFont(this@DocumentReviewActivity, R.font.doto_semibold)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
             setPadding(0, dp(4), 0, dp(2))
         }
         card.addView(tvValue)
@@ -386,7 +386,7 @@ class DocumentReviewActivity : AppCompatActivity() {
                 text = label
                 setTextColor(Color.parseColor(textColor))
                 textSize = 11f
-                typeface = ResourcesCompat.getFont(this@DocumentReviewActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 setPadding(dp(10), dp(5), dp(10), dp(5))
                 background = GradientDrawable().apply {
                     setColor(Color.parseColor(bgColor))

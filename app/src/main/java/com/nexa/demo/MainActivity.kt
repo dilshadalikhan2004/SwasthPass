@@ -333,7 +333,7 @@ class MainActivity : FragmentActivity() {
                             if (saved != null) {
                                 Toast.makeText(
                                     this@MainActivity,
-                                    "\u2705 Verified & filed → ${saved.primaryRelativePath}",
+                                    "\u2705 Verified & filed â†’ ${saved.primaryRelativePath}",
                                     Toast.LENGTH_LONG
                                 ).show()
                                 streamResponseToChat(
@@ -345,7 +345,7 @@ class MainActivity : FragmentActivity() {
                             } else {
                                 Toast.makeText(
                                     this@MainActivity,
-                                    "Verification incomplete — record not saved as verified.",
+                                    "Verification incomplete â€” record not saved as verified.",
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
@@ -382,7 +382,7 @@ class MainActivity : FragmentActivity() {
     private lateinit var cvWrapper: CvWrapper
     private lateinit var asrWrapper: AsrWrapper
 
-    // Google AI Edge — Gemma 4 E2B via LiteRT-LM
+    // Google AI Edge â€” Gemma 4 E2B via LiteRT-LM
     private var gemma4Engine: Gemma4Engine? = null
     private var isLoadGemmaModel = false
     private val modelScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -445,9 +445,9 @@ class MainActivity : FragmentActivity() {
     private var photoFile: File? = null
 
     private val essentialModelIds = listOf(
-        "gemma4-e2b",          // Brain — Gemma 4 E2B via LiteRT-LM (Google AI Edge)
-        "paddleocr-npu",       // Scanner — document OCR
-        "parakeet-tdt-npu"     // Voice — speech-to-text
+        "gemma4-e2b",          // Brain â€” Gemma 4 E2B via LiteRT-LM (Google AI Edge)
+        "paddleocr-npu",       // Scanner â€” document OCR
+        "parakeet-tdt-npu"     // Voice â€” speech-to-text
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -655,7 +655,7 @@ class MainActivity : FragmentActivity() {
         binding.btnChatBack.setOnClickListener { switchScreen(AppScreen.HOME) }
         binding.btnChatMore.setOnClickListener { showChatOverflowSheet() }
 
-        tvModelStatus.text = "On-device AI · Health Vault Ready"
+        tvModelStatus.text = "On-device AI Â· Health Vault Ready"
 
         bottomPanel = findViewById(R.id.bottom_panel)
         btnAudioCancel = findViewById(R.id.btn_audio_cancel)
@@ -851,7 +851,7 @@ class MainActivity : FragmentActivity() {
         val pulseSummary = VaultUiHelper.buildVaultPulseSummary(healthVaultDir, allVaultRecords)
         binding.tvHomeScore.text = pulseSummary.totalRecords.toString()
         binding.tvHomeScoreUnit.text = if (pulseSummary.totalRecords == 1) "record" else "records"
-        binding.tvHomeScoreCaption.text = if (inboxCount > 0) "VAULT PULSE · $inboxCount NEW" else "VAULT PULSE"
+        binding.tvHomeScoreCaption.text = if (inboxCount > 0) "VAULT PULSE Â· $inboxCount NEW" else "VAULT PULSE"
         binding.tvHomeScoreCaption.setTextColor(
             ContextCompat.getColor(
                 this,
@@ -860,10 +860,10 @@ class MainActivity : FragmentActivity() {
         )
         binding.tvHomePulseDetail.text = pulseSummary.statusHeadline
         binding.homeDotMatrix.setColumns(VaultUiHelper.buildRealPillarColumns(pulseSummary))
-        binding.tvPulseColSystems.text = "Systems · ${pulseSummary.systemsCount}"
-        binding.tvPulseColRx.text = "Rx · ${pulseSummary.protocolsCount}"
-        binding.tvPulseColTimeline.text = "Timeline · ${pulseSummary.timelineCount}"
-        binding.tvPulseColInbox.text = "Inbox · ${pulseSummary.inboxCount}"
+        binding.tvPulseColSystems.text = "Systems Â· ${pulseSummary.systemsCount}"
+        binding.tvPulseColRx.text = "Rx Â· ${pulseSummary.protocolsCount}"
+        binding.tvPulseColTimeline.text = "Timeline Â· ${pulseSummary.timelineCount}"
+        binding.tvPulseColInbox.text = "Inbox Â· ${pulseSummary.inboxCount}"
         binding.tvTileVaultCount.text = allVaultRecords.size.toString()
         binding.tvTileVaultBadge.text = if (inboxCount > 0) "$inboxCount new" else "${allVaultRecords.size} files"
 
@@ -888,7 +888,7 @@ class MainActivity : FragmentActivity() {
         if (trashedRecords.isNotEmpty()) {
             binding.btnVaultRecentlyDeleted.visibility = View.VISIBLE
             binding.tvVaultTrashLabel.text =
-                "Recently Deleted (${trashedRecords.size}) · Tap to restore"
+                "Recently Deleted (${trashedRecords.size}) Â· Tap to restore"
             binding.btnVaultTrash.imageTintList = android.content.res.ColorStateList.valueOf(
                 ContextCompat.getColor(this, R.color.obsidian_secondary)
             )
@@ -908,7 +908,7 @@ class MainActivity : FragmentActivity() {
             val journeys = com.nexa.demo.health.HealthJourneyEngine.collectJourneys(healthVaultDir)
             val flagged = journeys.count { it.hasOutOfRange }
             binding.tvHomeJourneySub.text = if (journeys.isEmpty()) "Biomarker trends"
-            else if (flagged > 0) "${journeys.size} tracked · $flagged flagged"
+            else if (flagged > 0) "${journeys.size} tracked Â· $flagged flagged"
             else "${journeys.size} biomarkers"
 
             val meds = com.nexa.demo.health.MedicineCompanionEngine.syncAndLoadMedications(healthVaultDir, filesDir)
@@ -1018,7 +1018,7 @@ class MainActivity : FragmentActivity() {
                     text = "Restore All"
                     setTextColor(Color.parseColor("#10B981"))
                     textSize = 13f
-                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                    typeface = android.graphics.Typeface.DEFAULT_BOLD
                     setPadding(dp(10), dp(6), dp(10), dp(6))
                     setOnClickListener {
                         var restoredCount = 0
@@ -1075,10 +1075,10 @@ class MainActivity : FragmentActivity() {
                         text = item.title
                         setTextColor(Color.parseColor("#F9FAFB"))
                         textSize = 15f
-                        typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                        typeface = android.graphics.Typeface.DEFAULT_BOLD
                     }
                     val tvMeta = TextView(this).apply {
-                        text = "Deleted ${item.deletedLabel} · ${item.originalRelativePath}"
+                        text = "Deleted ${item.deletedLabel} Â· ${item.originalRelativePath}"
                         setTextColor(Color.parseColor("#9CA3AF"))
                         textSize = 11f
                     }
@@ -1105,7 +1105,7 @@ class MainActivity : FragmentActivity() {
                         text = "Restore"
                         setTextColor(Color.parseColor("#002113"))
                         textSize = 12f
-                        typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                        typeface = android.graphics.Typeface.DEFAULT_BOLD
                         background = android.graphics.drawable.GradientDrawable().apply {
                             setColor(Color.parseColor("#10B981"))
                             cornerRadius = dp(8).toFloat()
@@ -1130,7 +1130,7 @@ class MainActivity : FragmentActivity() {
                         text = "Delete Forever"
                         setTextColor(Color.parseColor("#F87171"))
                         textSize = 12f
-                        typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                        typeface = android.graphics.Typeface.DEFAULT_BOLD
                         setPadding(dp(14), dp(7), dp(14), dp(7))
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -1174,7 +1174,7 @@ class MainActivity : FragmentActivity() {
                     setTextColor(Color.parseColor("#F87171"))
                     textSize = 13f
                     gravity = android.view.Gravity.CENTER
-                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                    typeface = android.graphics.Typeface.DEFAULT_BOLD
                     setPadding(0, dp(12), 0, dp(4))
                     setOnClickListener {
                         val confirm = AlertDialog.Builder(
@@ -1277,7 +1277,7 @@ class MainActivity : FragmentActivity() {
                 return@setOnClickListener
             }
             if (!isLoadAsrModel) {
-                Toast.makeText(this, "Load Parakeet ASR first — opening Models", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Load Parakeet ASR first â€” opening Models", Toast.LENGTH_LONG).show()
                 showModelPicker()
                 return@setOnClickListener
             }
@@ -1288,8 +1288,8 @@ class MainActivity : FragmentActivity() {
     }
 
     private fun refreshVoiceStatusUi() {
-        binding.tvVoiceAsrStatus.text = if (isLoadAsrModel) "Parakeet ASR · Ready" else "Parakeet ASR · Tap Models to load"
-        binding.tvVoiceTranscriptEngine.text = if (isLoadAsrModel) "PARAKEET ASR · READY" else "NOT LOADED"
+        binding.tvVoiceAsrStatus.text = if (isLoadAsrModel) "Parakeet ASR Â· Ready" else "Parakeet ASR Â· Tap Models to load"
+        binding.tvVoiceTranscriptEngine.text = if (isLoadAsrModel) "PARAKEET ASR Â· READY" else "NOT LOADED"
     }
 
     private fun startVoiceCapture() {
@@ -1309,7 +1309,7 @@ class MainActivity : FragmentActivity() {
         binding.voiceStatusDot.setBackgroundResource(R.drawable.bg_obsidian_dot_error)
         binding.btnVoiceToggle.setImageResource(R.drawable.ic_sym_pause)
         binding.tvVoiceTranscript.text = if (isLoadAsrModel) {
-            "Listening… tap Pause or Save when done to transcribe locally with Parakeet ASR."
+            "Listeningâ€¦ tap Pause or Save when done to transcribe locally with Parakeet ASR."
         } else {
             "Recording audio locally. Load Parakeet ASR in Models after stopping to transcribe."
         }
@@ -1432,9 +1432,9 @@ class MainActivity : FragmentActivity() {
             ""
         }
         val hwSummary = if (isSnapdragonDevice()) {
-            "Snapdragon$socLabel · NPU / GPU / CPU · Zero cloud sync"
+            "Snapdragon$socLabel Â· NPU / GPU / CPU Â· Zero cloud sync"
         } else {
-            "Non-Snapdragon$socLabel · GPU / CPU fallback · Zero cloud sync"
+            "Non-Snapdragon$socLabel Â· GPU / CPU fallback Â· Zero cloud sync"
         }
         binding.tvSettingsPrivacyDetail.text = hwSummary
 
@@ -1454,23 +1454,23 @@ class MainActivity : FragmentActivity() {
         }
         val modelMb = modelBytes / (1024.0 * 1024.0)
         val storageStr = if (modelMb >= 1024.0) {
-            "%.2f GB models · %d vault files (%d KB)".format(Locale.US, modelMb / 1024.0, vaultCount, vaultBytes / 1024L)
+            "%.2f GB models Â· %d vault files (%d KB)".format(Locale.US, modelMb / 1024.0, vaultCount, vaultBytes / 1024L)
         } else {
-            "%.0f MB models · %d vault files (%d KB)".format(Locale.US, modelMb, vaultCount, vaultBytes / 1024L)
+            "%.0f MB models Â· %d vault files (%d KB)".format(Locale.US, modelMb, vaultCount, vaultBytes / 1024L)
         }
         binding.tvSettingsStorageDetail.text = storageStr
 
         val camOk = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
         val micOk = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         binding.tvSettingsPermissionsDetail.text =
-            "Camera: ${if (camOk) "Granted" else "Tap to allow"} · Mic: ${if (micOk) "Granted" else "Tap to allow"}"
+            "Camera: ${if (camOk) "Granted" else "Tap to allow"} Â· Mic: ${if (micOk) "Granted" else "Tap to allow"}"
 
         val voiceLabel = activeTtsVoiceSummary()
         binding.tvSettingsVoiceDetail.text =
-            "$voiceLabel · ${if (isLoadAsrModel) "Parakeet ASR loaded" else "Tap to configure"}"
+            "$voiceLabel Â· ${if (isLoadAsrModel) "Parakeet ASR loaded" else "Tap to configure"}"
 
         binding.tvSettingsAppearanceDetail.text =
-            if (llAdvancedControls.visibility == View.VISIBLE) "Clinical Obsidian · Developer toolbar ON" else "Clinical Obsidian · Tap for Developer toolbar"
+            if (llAdvancedControls.visibility == View.VISIBLE) "Clinical Obsidian Â· Developer toolbar ON" else "Clinical Obsidian Â· Tap for Developer toolbar"
     }
 
     private fun refreshModelStatusViews() {
@@ -1487,18 +1487,18 @@ class MainActivity : FragmentActivity() {
         if (isLoadAsrModel) loadedParts.add("ASR")
         if (isLoadRerankerModel) loadedParts.add("Rerank")
 
-        val summary = if (loadedParts.isNotEmpty()) loadedParts.joinToString(" · ") else "On-device AI · Vault ready"
+        val summary = if (loadedParts.isNotEmpty()) loadedParts.joinToString(" Â· ") else "On-device AI Â· Vault ready"
         binding.tvHomeModelStatus.text = summary
         binding.tvSettingsModelStatus.text = summary
         binding.tvSettingsAiSummary.text = if (loadedParts.isNotEmpty()) {
-            loadedParts.joinToString(" · ")
+            loadedParts.joinToString(" Â· ")
         } else {
-            "No AI model loaded — tap to manage models"
+            "No AI model loaded â€” tap to manage models"
         }
         binding.tvTileChatModel.text = when {
-            isLoadGemmaModel -> "Gemma 4 · ${gemma4Engine?.activeBackend ?: "GPU"}"
-            isLoadLlmModel -> "Qwen / LLM · Active"
-            isLoadVlmModel -> "OmniNeural · Chat + Vision"
+            isLoadGemmaModel -> "Gemma 4 Â· ${gemma4Engine?.activeBackend ?: "GPU"}"
+            isLoadLlmModel -> "Qwen / LLM Â· Active"
+            isLoadVlmModel -> "OmniNeural Â· Chat + Vision"
             else -> "Tap to chat"
         }
         binding.tvTileScanBadge.text = when {
@@ -1506,7 +1506,7 @@ class MainActivity : FragmentActivity() {
             isLoadVlmModel -> "Vision loaded"
             else -> "OCR ready"
         }
-        binding.tvTileVoiceModel.text = if (isLoadAsrModel) "Parakeet · Active" else "Parakeet · Local"
+        binding.tvTileVoiceModel.text = if (isLoadAsrModel) "Parakeet Â· Active" else "Parakeet Â· Local"
         binding.tvChatModelPill.text = when {
             isLoadGemmaModel -> "Gemma"
             isLoadLlmModel -> "LLM"
@@ -1557,7 +1557,7 @@ class MainActivity : FragmentActivity() {
                 text = title
                 setTextColor(Color.parseColor("#F9FAFB"))
                 textSize = 15f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
             }
             val tvSub = TextView(this).apply {
                 text = subtitle
@@ -1698,13 +1698,13 @@ class MainActivity : FragmentActivity() {
 
     private fun activeTtsVoiceSummary(): String {
         val saved = getSavedTtsVoiceName()
-        if (saved == "AUTO") return "Indian English (Auto) · Multilingual"
+        if (saved == "AUTO") return "Indian English (Auto) Â· Multilingual"
         val voice = ttsEngine?.voices?.firstOrNull { it.name == saved }
         return if (voice != null) {
             val langLabel = SpeechTextFormatter.formatVoiceLanguageLabel(voice.locale)
-            "$langLabel · Custom voice"
+            "$langLabel Â· Custom voice"
         } else {
-            "Indian English (Auto) · Multilingual"
+            "Indian English (Auto) Â· Multilingual"
         }
     }
 
@@ -1790,7 +1790,7 @@ class MainActivity : FragmentActivity() {
                 runOnUiThread {
                     Toast.makeText(
                         this,
-                        "$label voice pack not installed yet — check Speak Voice settings",
+                        "$label voice pack not installed yet â€” check Speak Voice settings",
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -1836,7 +1836,7 @@ class MainActivity : FragmentActivity() {
                 text = title
                 setTextColor(Color.parseColor("#F9FAFB"))
                 textSize = 15f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
             })
             card.addView(TextView(this).apply {
                 text = subtitle
@@ -1852,7 +1852,7 @@ class MainActivity : FragmentActivity() {
         ) { showTtsVoicePicker() }
         addOption(
             "Voice Consultation (Parakeet ASR)",
-            if (isLoadAsrModel) "Parakeet ASR ready · Open mic screen" else "Record audio or load Parakeet ASR"
+            if (isLoadAsrModel) "Parakeet ASR ready Â· Open mic screen" else "Record audio or load Parakeet ASR"
         ) { switchScreen(AppScreen.VOICE) }
 
         sheet.setContentView(container)
@@ -1966,7 +1966,7 @@ class MainActivity : FragmentActivity() {
                 text = title
                 setTextColor(if (isSelected) Color.parseColor("#10B981") else Color.parseColor("#F9FAFB"))
                 textSize = 14f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
             })
             textCol.addView(TextView(this).apply {
                 text = subtitle
@@ -1978,14 +1978,14 @@ class MainActivity : FragmentActivity() {
                 text = if (isSelected) "Active" else "Preview"
                 setTextColor(if (isSelected) Color.parseColor("#10B981") else Color.parseColor("#06B6D4"))
                 textSize = 11f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_medium)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
             })
             container.addView(card)
         }
 
         addVoiceCard(
-            title = "Auto · Indian English + Multilingual",
-            subtitle = "Offline Indian English default · Auto-speaks Hindi, Tamil, Telugu, Kannada, Malayalam & more",
+            title = "Auto Â· Indian English + Multilingual",
+            subtitle = "Offline Indian English default Â· Auto-speaks Hindi, Tamil, Telugu, Kannada, Malayalam & more",
             isSelected = currentSaved == "AUTO"
         ) {
             setSavedTtsVoiceName("AUTO")
@@ -1999,15 +1999,15 @@ class MainActivity : FragmentActivity() {
                 text = "INDIAN ENGLISH ACCENTS (${indianEnglishVoices.size})"
                 setTextColor(Color.parseColor("#6B7280"))
                 textSize = 11f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 setPadding(0, dp(8), 0, dp(6))
             })
             indianEnglishVoices.forEachIndexed { idx, voice ->
                 val shortCode = voice.name.substringAfter("en-in-x-", voice.name).substringBefore("-")
                 val modeTag = if (voice.isNetworkConnectionRequired) "Network" else "Offline"
                 addVoiceCard(
-                    title = "Indian English · Voice ${idx + 1} (${shortCode.uppercase(Locale.US)})",
-                    subtitle = "$modeTag · Quality ${voice.quality}",
+                    title = "Indian English Â· Voice ${idx + 1} (${shortCode.uppercase(Locale.US)})",
+                    subtitle = "$modeTag Â· Quality ${voice.quality}",
                     isSelected = currentSaved == voice.name
                 ) {
                     setSavedTtsVoiceName(voice.name)
@@ -2022,7 +2022,7 @@ class MainActivity : FragmentActivity() {
                 text = "INDIAN REGIONAL LANGUAGES (${indianRegionalVoices.size})"
                 setTextColor(Color.parseColor("#6B7280"))
                 textSize = 11f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 setPadding(0, dp(8), 0, dp(6))
             })
             val countsPerLang = mutableMapOf<String, Int>()
@@ -2033,8 +2033,8 @@ class MainActivity : FragmentActivity() {
                 val label = SpeechTextFormatter.formatVoiceLanguageLabel(voice.locale)
                 val modeTag = if (voice.isNetworkConnectionRequired) "Network" else "Offline"
                 addVoiceCard(
-                    title = "$label · Voice $n",
-                    subtitle = "$modeTag · ${voice.name}",
+                    title = "$label Â· Voice $n",
+                    subtitle = "$modeTag Â· ${voice.name}",
                     isSelected = currentSaved == voice.name
                 ) {
                     setSavedTtsVoiceName(voice.name)
@@ -2069,7 +2069,7 @@ class MainActivity : FragmentActivity() {
             setTextColor(Color.parseColor("#10B981"))
             textSize = 13f
             gravity = android.view.Gravity.CENTER
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
         })
         btnInstall.addView(TextView(this).apply {
             text = "Install Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, Bengali & Gujarati offline packs in Android TTS"
@@ -2103,7 +2103,7 @@ class MainActivity : FragmentActivity() {
         val am = getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
         val streamVolume = am.getStreamVolume(AudioManager.STREAM_MUSIC)
         if (streamVolume == 0) {
-            Toast.makeText(this, "Media volume is 0 — raise volume to hear voice", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Media volume is 0 â€” raise volume to hear voice", Toast.LENGTH_SHORT).show()
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val req = ttsAudioFocusRequest ?: AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
@@ -2495,7 +2495,7 @@ class MainActivity : FragmentActivity() {
             text = "Installing ${missingModels.size} AI component${if (missingModels.size > 1) "s" else ""}..."
             setTextColor(Color.parseColor("#10B981"))
             textSize = 14f
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
             setPadding(0, 0, 0, dp(12))
         }
         container.addView(statusText)
@@ -2583,7 +2583,7 @@ class MainActivity : FragmentActivity() {
                     text = "Start"
                     setTextColor(Color.parseColor("#08090C"))
                     textSize = 15f
-                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                    typeface = android.graphics.Typeface.DEFAULT_BOLD
                     isAllCaps = false
                     stateListAnimator = null
                     setBackgroundResource(R.drawable.bg_obsidian_pill_white)
@@ -2643,7 +2643,7 @@ class MainActivity : FragmentActivity() {
             Thread.sleep(1400)
             runOnUiThread { tvDownloadProgress.text = "Extracting prescription data" }
             Thread.sleep(1600)
-            runOnUiThread { tvDownloadProgress.text = "Category  ·  Head, Eyes & ENT" }
+            runOnUiThread { tvDownloadProgress.text = "Category  Â·  Head, Eyes & ENT" }
             Thread.sleep(1200)
             runOnUiThread { tvDownloadProgress.text = "Filing to 01_Body_Systems" }
             Thread.sleep(900)
@@ -2661,16 +2661,16 @@ ___
 
 | Test | Result | Reference | Status |
 |------|--------|-----------|--------|
-| OD SPH | -1.25 | — | Myopia |
-| OD CYL | -0.50 | — | Astigmatism |
-| OD AXIS | 90 | — | — |
-| OS SPH | -1.00 | — | Myopia |
-| OS CYL | -0.75 | — | Astigmatism |
-| OS AXIS | 85 | — | — |
+| OD SPH | -1.25 | â€” | Myopia |
+| OD CYL | -0.50 | â€” | Astigmatism |
+| OD AXIS | 90 | â€” | â€” |
+| OS SPH | -1.00 | â€” | Myopia |
+| OS CYL | -0.75 | â€” | Astigmatism |
+| OS AXIS | 85 | â€” | â€” |
 
 **Diagnosis:** Myopic Astigmatism (Confirmed)
 
-**Medications:** Rx Corrective Glasses — Wear daily for distance
+**Medications:** Rx Corrective Glasses â€” Wear daily for distance
 
 **Action Items:**
 - Filed to `01_Body_Systems/01_Head_Eyes_ENT.md`
@@ -2680,7 +2680,7 @@ ___
 
 **Notes:** Doctor: Sarah Chen, O.D. (Lic. 0024891)
 
-*Demo preview (no scanner model loaded yet) · No cloud transmission*"""
+*Demo preview (no scanner model loaded yet) Â· No cloud transmission*"""
 
                 streamResponseToChat(scanResult)
             }
@@ -2743,7 +2743,7 @@ ___
             val vaultFile = File(healthVaultDir, "01_Body_Systems/01_Head_Eyes_ENT.md")
             val vaultContent = try { vaultFile.readText() } catch (_: Exception) { "" }
             val response = if (vaultContent.isNotBlank()) {
-                "**Eye Health — From Your Vault**\n\n$vaultContent\n\n___\n\n*Source: 01_Head_Eyes_ENT.md · on-device vault*"
+                "**Eye Health â€” From Your Vault**\n\n$vaultContent\n\n___\n\n*Source: 01_Head_Eyes_ENT.md Â· on-device vault*"
             } else {
                 "No eye health records found in your vault. Scan an eye exam document to populate this."
             }
@@ -2757,7 +2757,7 @@ ___
             val vaultFile = File(healthVaultDir, "03_Protocols/Active_Medications.md")
             val vaultContent = try { vaultFile.readText() } catch (_: Exception) { "" }
             val response = if (vaultContent.isNotBlank()) {
-                "**Active Medications — From Your Vault**\n\n$vaultContent\n\n___\n\n*Source: Active_Medications.md · on-device vault*"
+                "**Active Medications â€” From Your Vault**\n\n$vaultContent\n\n___\n\n*Source: Active_Medications.md Â· on-device vault*"
             } else {
                 "No medication records found. Scan a prescription to populate this."
             }
@@ -2771,7 +2771,7 @@ ___
             val vaultFile = File(healthVaultDir, "02_Timeline/Medical_Timeline.md")
             val vaultContent = try { vaultFile.readText() } catch (_: Exception) { "" }
             val response = if (vaultContent.isNotBlank()) {
-                "**Medical Timeline — From Your Vault**\n\n$vaultContent\n\n___\n\n*Source: Medical_Timeline.md · on-device vault*"
+                "**Medical Timeline â€” From Your Vault**\n\n$vaultContent\n\n___\n\n*Source: Medical_Timeline.md Â· on-device vault*"
             } else {
                 "No timeline data found. Scan documents to build your medical history."
             }
@@ -2785,7 +2785,7 @@ ___
             val vaultFile = File(healthVaultDir, "01_Body_Systems/00_Lab_Baselines.md")
             val vaultContent = try { vaultFile.readText() } catch (_: Exception) { "" }
             val response = if (vaultContent.isNotBlank()) {
-                "**Lab Baselines — From Your Vault**\n\n$vaultContent\n\n___\n\n*Source: 00_Lab_Baselines.md · on-device vault*"
+                "**Lab Baselines â€” From Your Vault**\n\n$vaultContent\n\n___\n\n*Source: 00_Lab_Baselines.md Â· on-device vault*"
             } else {
                 "No lab results found. Scan a lab report to populate this."
             }
@@ -2801,7 +2801,7 @@ ___
             if (latest != null) {
                 val content = try { latest.readText().trim() } catch (_: Exception) { "" }
                 if (content.isNotBlank()) {
-                    streamResponseToChat("**Latest Vault Record (`${latest.name}`)**\n\n$content\n\n___\n\n*Source: 00_Inbox/${latest.name} · on-device vault*")
+                    streamResponseToChat("**Latest Vault Record (`${latest.name}`)**\n\n$content\n\n___\n\n*Source: 00_Inbox/${latest.name} Â· on-device vault*")
                     return true
                 }
             }
@@ -2810,7 +2810,7 @@ ___
         if (q.contains("health") || q.contains("status") || q.contains("summary") ||
             q.contains("how am i") || q.contains("overall")) {
 
-            val overviewBuilder = StringBuilder("**Health Passport — Overview**\n\n")
+            val overviewBuilder = StringBuilder("**Health Passport â€” Overview**\n\n")
             val vaultFiles = listOf(
                 "01_Body_Systems/00_Lab_Baselines.md" to "Lab Baselines",
                 "01_Body_Systems/01_Head_Eyes_ENT.md" to "Eyes & ENT",
@@ -2825,7 +2825,7 @@ ___
                     }
                 } catch (_: Exception) {}
             }
-            overviewBuilder.append("___\n\n*All data stored on your device · Never uploaded*")
+            overviewBuilder.append("___\n\n*All data stored on your device Â· Never uploaded*")
             streamResponseToChat(overviewBuilder.toString())
             return true
         }
@@ -2850,7 +2850,7 @@ ___
         parseModelList()
         initNexaSdk()
 
-        val sysPrompt = """You are an experienced, evidence-based physician and personal health strategist built into the Health Passport app. You operate entirely on-device — no data leaves this phone.
+        val sysPrompt = """You are an experienced, evidence-based physician and personal health strategist built into the Health Passport app. You operate entirely on-device â€” no data leaves this phone.
 
 You have direct access to the patient's health records stored locally, including:
 - Body system files (eyes, cardiovascular, limbs, neuro/psych, lab baselines)
@@ -2863,10 +2863,10 @@ Core directives:
 2. ONLY reference specific records when the patient asks a question. Cite specific data (dates, values, meds) from the records.
 3. Be precise and evidence-based. Specify dosage, frequency, and mechanism when discussing medications.
 4. If records contain relevant data, analyze and synthesize across systems (e.g., medication interactions, timeline patterns).
-5. If records don't cover the topic, say "Your health vault doesn't have records about this yet — would you like to save this to the vault?"
+5. If records don't cover the topic, say "Your health vault doesn't have records about this yet â€” would you like to save this to the vault?"
 6. When analyzing scanned documents: identify document type, key findings, medications, and action items.
 7. Keep responses concise. Use bold for emphasis. No unnecessary fluff.
-8. The patient travels internationally — factor in medication availability and regional healthcare context when relevant.
+8. The patient travels internationally â€” factor in medication availability and regional healthcare context when relevant.
 9. After answering, end with a brief one-line suggestion. Example: "Want me to cross-check this with your active medications?" or "Should I look at your timeline for related visits?"
 10. If the patient writes or asks in an Indian or regional language (e.g., Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi), answer clearly in that requested language.
 
@@ -3190,7 +3190,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
     }
 
     /**
-     * "Save to Vault" — Saves typed input or last assistant message to `00_Inbox/`
+     * "Save to Vault" â€” Saves typed input or last assistant message to `00_Inbox/`
      * when it contains meaningful content (does not save blank/status noise).
      */
     private fun sendWithHkPrompt() {
@@ -3202,7 +3202,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                 !lastAssistant.content.startsWith("Saved to inbox") &&
                 !lastAssistant.content.startsWith("Organized ") -> lastAssistant.content
             else -> {
-                Toast.makeText(this, "Nothing medical to save — chat or scan first", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Nothing medical to save â€” chat or scan first", Toast.LENGTH_SHORT).show()
                 return
             }
         }
@@ -3267,9 +3267,9 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
         if (isLoadRerankerModel) loadedParts.add("Rerank")
 
         tvModelStatus.text = if (loadedParts.isNotEmpty()) {
-            loadedParts.joinToString(" · ")
+            loadedParts.joinToString(" Â· ")
         } else {
-            "On-device AI · Ready"
+            "On-device AI Â· Ready"
         }
     }
 
@@ -3280,7 +3280,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
             if (hasLoadedModel()) {
                 updateModelStatusHeader()
             } else {
-                tvModelStatus.text = "Model load failed — tap to manage models"
+                tvModelStatus.text = "Model load failed â€” tap to manage models"
             }
 
             if (!isSilent) {
@@ -3374,7 +3374,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
 
     private fun loadManualModel(modelPath: String, pluginId: String, nGpuLayers: Int) {
         modelScope.launch {
-            runOnUiThread { tvModelStatus.text = "Preparing AI…" }
+            runOnUiThread { tvModelStatus.text = "Preparing AIâ€¦" }
 
             if (!isSnapdragonDevice() && (pluginId == "cpu_gpu" || pluginId == "npu")) {
                 Log.w(TAG, "Non-Snapdragon device detected! Plugin '$pluginId' may not be supported.")
@@ -4373,7 +4373,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                 text = model.displayName
                 setTextColor(Color.parseColor("#F9FAFB"))
                 textSize = 15f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).also {
@@ -4392,7 +4392,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                 text = hwTagText
                 setTextColor(Color.parseColor("#9CA3AF"))
                 textSize = 10f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_medium)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 setBackgroundResource(R.drawable.bg_obsidian_pill_elevated)
                 setPadding(dp(8), dp(2), dp(8), dp(2))
             }
@@ -4400,7 +4400,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
             leftCol.addView(titleRow)
 
             val roleText = when (model.type) {
-                "litert-lm" -> "Primary LLM · LiteRT-LM"
+                "litert-lm" -> "Primary LLM Â· LiteRT-LM"
                 "chat", "llm" -> "Local LLM fallback"
                 "paddleocr" -> "Document OCR scanner"
                 "multimodal", "vlm" -> "Vision & image Q&A"
@@ -4408,7 +4408,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                 "embedder" -> "Semantic vault search"
                 else -> "On-device model"
             }
-            val sizeLabel = model.sizeGb?.let { String.format(Locale.US, " · %.2f GB", it) } ?: ""
+            val sizeLabel = model.sizeGb?.let { String.format(Locale.US, " Â· %.2f GB", it) } ?: ""
             val metaView = TextView(this).apply {
                 text = "$roleText$sizeLabel"
                 setTextColor(Color.parseColor("#9CA3AF"))
@@ -4452,7 +4452,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                 text = pillLabel
                 setTextColor(Color.parseColor(pillTextColor))
                 textSize = 10f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_medium)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 setPadding(dp(10), dp(4), dp(10), dp(4))
                 background = android.graphics.drawable.GradientDrawable().apply {
                     setColor(Color.parseColor(pillBgColor))
@@ -4492,7 +4492,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                 text = "${if (isDownloadingThis) activeDownloadPercent else 0}%"
                 setTextColor(Color.parseColor("#10B981"))
                 textSize = 11f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_medium)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
             }
             pctRow.addView(dlHint)
             pctRow.addView(dlPctText)
@@ -4561,7 +4561,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
             setTextColor(Color.parseColor("#F9FAFB"))
             setBackgroundResource(R.drawable.bg_obsidian_pill_elevated)
             textSize = 14f
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
             isAllCaps = false
             stateListAnimator = null
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(48)).also {
@@ -4818,7 +4818,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
 
             if (isSnapdragon && supportPluginIds.contains("npu")) {
                 modelDataPluginId = "npu"
-                Toast.makeText(this@MainActivity, "Optimizing for Snapdragon NPU…", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, "Optimizing for Snapdragon NPUâ€¦", Toast.LENGTH_SHORT).show()
                 loadModel(selectModelData, modelDataPluginId, 0)
             } else if (selectModelData.type == "litert-lm") {
                 // Gemma 4 Engine automatically selects GPU and falls back to CPU safely
@@ -5058,15 +5058,15 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                                     (layout.totalRegions > 0 && layout.totalRegions < 4 && fullText.length < 25)
                                 val pageNote = if (pageFiles.size > 1) " across ${pageFiles.size} pages" else ""
                                 val typeLabel = if (classification.isUncertain) {
-                                    "${classification.documentType.displayName} (uncertain — please verify)"
+                                    "${classification.documentType.displayName} (uncertain â€” please verify)"
                                 } else {
                                     classification.documentType.displayName
                                 }
-                                val hwNote = hwAssessment.userNotice?.let { "\n\n> ⚠️ $it" } ?: ""
+                                val hwNote = hwAssessment.userNotice?.let { "\n\n> âš ï¸ $it" } ?: ""
                                 val content = if (hasGarbage && layout.totalRegions < 5) {
                                     "**\u26A0\uFE0F Low Quality Scan**\n\nThe document couldn't be read clearly. Try:\n- Better lighting\n- Flatten the document\n- Hold camera steady$hwNote\n\n<details><summary>View raw scan data</summary>\n\n```\n$fullText\n```\n</details>"
                                 } else {
-                                    "**\uD83D\uDCC4 Document Scanned** — ${layout.totalRegions} text regions$pageNote · *$typeLabel*$hwNote\n\n<details><summary>View layout-ordered text</summary>\n\n```\n$fullText\n```\n</details>"
+                                    "**\uD83D\uDCC4 Document Scanned** â€” ${layout.totalRegions} text regions$pageNote Â· *$typeLabel*$hwNote\n\n<details><summary>View layout-ordered text</summary>\n\n```\n$fullText\n```\n</details>"
                                 }
                                 messages.add(Message(content, MessageType.ASSISTANT))
                                 reloadRecycleView()
@@ -5075,7 +5075,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                             if (fullText.isNotBlank() || isLoadVlmModel || (isLoadGemmaModel && gemma4Engine?.supportsVision == true)) {
                                 val docId = "doc_${System.currentTimeMillis()}"
                                 val todayIso = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-                                val rawDraft = "## Document Scan (${classification.documentType.displayName} · Unverified Draft)\n**Date:** ${SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())}\n\n${fullText.ifBlank { "(No printed OCR text — visual extraction attempted)" }}"
+                                val rawDraft = "## Document Scan (${classification.documentType.displayName} Â· Unverified Draft)\n**Date:** ${SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())}\n\n${fullText.ifBlank { "(No printed OCR text â€” visual extraction attempted)" }}"
                                 val originalPaths = pageFiles.map { file ->
                                     preparedDocumentMap[file.absolutePath]?.originalFile?.absolutePath ?: file.absolutePath
                                 }
@@ -5093,7 +5093,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                                     runOnUiThread {
                                         messages.add(
                                             Message(
-                                                "*Handwriting or unclear OCR detected — switching to OmniNeural-4B Vision for accurate reading...*",
+                                                "*Handwriting or unclear OCR detected â€” switching to OmniNeural-4B Vision for accurate reading...*",
                                                 MessageType.ASSISTANT
                                             )
                                         )
@@ -5129,7 +5129,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                                     )
                                     val rawJsonOutput = llmCallSilentWithImages(
                                         imagePaths = pageFiles.map { it.absolutePath },
-                                        systemPrompt = "You read medical document images—including handwritten prescriptions—and extract exact values strictly into valid JSON without guessing missing or illegible fields.",
+                                        systemPrompt = "You read medical document imagesâ€”including handwritten prescriptionsâ€”and extract exact values strictly into valid JSON without guessing missing or illegible fields.",
                                         userPrompt = visionPrompt
                                     )
                                     Log.i(TAG, "Gemma4 vision JSON output length=${rawJsonOutput?.length ?: 0}")
@@ -5219,7 +5219,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                             )
                             val rawVlmOutput = llmCallSilentWithImages(
                                 imagePaths = pageFiles.map { it.absolutePath },
-                                systemPrompt = "You read medical document images—including handwritten prescriptions—and extract exact values strictly into valid JSON without guessing missing or illegible fields.",
+                                systemPrompt = "You read medical document imagesâ€”including handwritten prescriptionsâ€”and extract exact values strictly into valid JSON without guessing missing or illegible fields.",
                                 userPrompt = visionPrompt
                             )
                             val emptyLayout = OcrLayoutEngine.reconstructDocumentLayout(emptyList())
@@ -5229,7 +5229,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                             val hw = HandwritingAssessor.assess(emptyLayout, inputString, firstQuality)
                             val validatedDoc = ExtractionValidator.validate(docId, targetType, payload, emptyLayout, hw)
                             runOnUiThread {
-                                pendingReviewDraftMarkdown = "## Document Scan (${targetType.displayName} · OmniNeural Vision Draft)\n\n${rawVlmOutput ?: "(No visual extraction output)"}"
+                                pendingReviewDraftMarkdown = "## Document Scan (${targetType.displayName} Â· OmniNeural Vision Draft)\n\n${rawVlmOutput ?: "(No visual extraction output)"}"
                                 pendingReviewSourcePaths = originalPaths
                                 documentReviewLauncher.launch(
                                     DocumentReviewActivity.createIntent(
@@ -5297,7 +5297,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                             )
                             val rawJsonOutput = llmCallSilentWithImages(
                                 imagePaths = pageFiles.map { it.absolutePath },
-                                systemPrompt = "You read medical document images—including handwritten prescriptions—and extract exact values strictly into valid JSON without guessing missing or illegible fields.",
+                                systemPrompt = "You read medical document imagesâ€”including handwritten prescriptionsâ€”and extract exact values strictly into valid JSON without guessing missing or illegible fields.",
                                 userPrompt = visionPrompt
                             )
                             val emptyLayout = OcrLayoutEngine.reconstructDocumentLayout(emptyList())
@@ -5307,7 +5307,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                             val hw = HandwritingAssessor.assess(emptyLayout, inputString, firstQuality)
                             val validatedDoc = ExtractionValidator.validate(docId, docType, payload, emptyLayout, hw)
                             runOnUiThread {
-                                pendingReviewDraftMarkdown = "## Document Scan (Visual Extraction · Unverified Draft)\n\n${rawJsonOutput ?: ""}"
+                                pendingReviewDraftMarkdown = "## Document Scan (Visual Extraction Â· Unverified Draft)\n\n${rawJsonOutput ?: ""}"
                                 pendingReviewSourcePaths = originalPaths
                                 documentReviewLauncher.launch(
                                     DocumentReviewActivity.createIntent(
@@ -5320,7 +5320,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                             }
                         } else {
                             runOnUiThread {
-                                streamResponseToChat("**No Vision or OCR model available.**\n\nDownload **PaddleOCR** (documents) or **OmniNeural-4B Vision** from Settings → AI Models.")
+                                streamResponseToChat("**No Vision or OCR model available.**\n\nDownload **PaddleOCR** (documents) or **OmniNeural-4B Vision** from Settings â†’ AI Models.")
                             }
                         }
                     }
@@ -5361,7 +5361,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                                         val end = start + embeddingDim
                                         val embedding = allEmbeddings.slice(start until end)
                                         val mean = embedding.average()
-                                        result.append("\"$text\" → ${embeddingDim}d, mean=${"%.4f".format(mean)}\n")
+                                        result.append("\"$text\" â†’ ${embeddingDim}d, mean=${"%.4f".format(mean)}\n")
                                     }
                                     messages.add(Message(result.toString(), MessageType.ASSISTANT))
                                     reloadRecycleView()
@@ -5406,7 +5406,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                             streamVlmTextRag(inputString, ragPrompt, sb)
                         } else {
                             runOnUiThread {
-                                messages.add(Message("VLM is a vision model — attach an image first.\nFor text Q&A, load **Gemma 4 E2B** or **Qwen3-4B**.", MessageType.ASSISTANT))
+                                messages.add(Message("VLM is a vision model â€” attach an image first.\nFor text Q&A, load **Gemma 4 E2B** or **Qwen3-4B**.", MessageType.ASSISTANT))
                                 reloadRecycleView()
                             }
                         }
@@ -5415,7 +5415,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
 
                     PipelineRouter.Route.TEXT_OCR_REDIRECT_TO_LLM -> {
                         runOnUiThread {
-                            messages.add(Message("OCR processes images — attach a document photo first.\nFor text Q&A, load **Gemma 4 E2B** or **Qwen3-4B**.", MessageType.ASSISTANT))
+                            messages.add(Message("OCR processes images â€” attach a document photo first.\nFor text Q&A, load **Gemma 4 E2B** or **Qwen3-4B**.", MessageType.ASSISTANT))
                             reloadRecycleView()
                         }
                         clearImages()
@@ -5451,7 +5451,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                     btnStop.visibility = View.GONE
                     btnAddImage.visibility = View.VISIBLE
                     btnAudioRecord?.visibility = View.GONE
-                    tvModelStatus.text = "No model loaded · Tap to select model"
+                    tvModelStatus.text = "No model loaded Â· Tap to select model"
                     refreshModelStatusViews()
                     Toast.makeText(this@MainActivity, "unload success", Toast.LENGTH_SHORT).show()
                 }
@@ -5571,7 +5571,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
 
             is LlmStreamResult.Error -> {
                 runOnUiThread {
-                    val content = "your conversation is out of model’s context length, please start a new conversation or click clear button"
+                    val content = "your conversation is out of modelâ€™s context length, please start a new conversation or click clear button"
                     messages.add(Message(content, MessageType.PROFILE))
                     reloadRecycleView()
                 }
@@ -5681,7 +5681,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
             text = title
             setTextColor(Color.parseColor("#4D4D4D"))
             textSize = 10f
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
             letterSpacing = 0.08f
             isAllCaps = true
             setPadding(dp(20), dp(4), dp(20), dp(12))
@@ -5711,7 +5711,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                 text = if (entry.isDirectory) "/" else "."
                 setTextColor(Color.parseColor("#10B981"))
                 textSize = 12f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_medium)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 setPadding(0, 0, dp(12), 0)
             }
 
@@ -5778,7 +5778,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
             text = fileName.removeSuffix(".md").removeSuffix(".txt")
             setTextColor(Color.parseColor("#4D4D4D"))
             textSize = 10f
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
             letterSpacing = 0.08f
             isAllCaps = true
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
@@ -5844,7 +5844,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
             text = "Edit ${file.name}"
             setTextColor(Color.parseColor("#4D4D4D"))
             textSize = 10f
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
             letterSpacing = 0.08f
             isAllCaps = true
             setPadding(0, dp(4), 0, dp(12))
@@ -5856,7 +5856,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
             setTextColor(Color.parseColor("#D0D0D0"))
             setHintTextColor(Color.parseColor("#4D4D4D"))
             textSize = 13f
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_medium)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
             setBackgroundColor(Color.parseColor("#0D0D0D"))
             setPadding(dp(12), dp(12), dp(12), dp(12))
             gravity = android.view.Gravity.START or android.view.Gravity.TOP
@@ -5920,12 +5920,12 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
             healthVaultDir.walkTopDown().forEach {
                 if (it.isFile) { fileCount++; totalSize += it.length() }
             }
-            "$fileCount files  ·  ${totalSize / 1024} KB"
-        } catch (_: Exception) { "—" }
+            "$fileCount files  Â·  ${totalSize / 1024} KB"
+        } catch (_: Exception) { "â€”" }
 
         val modelInfo = if (hasLoadedModel()) {
             tvModelStatus.text.toString() +
-                (if (manualModelFilePath != null) " · ${File(manualModelFilePath!!).name}" else "")
+                (if (manualModelFilePath != null) " Â· ${File(manualModelFilePath!!).name}" else "")
         } else {
             "No AI model loaded (vault quick lookup active)"
         }
@@ -5942,7 +5942,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                 text = label
                 setTextColor(Color.parseColor("#808080"))
                 textSize = 10f
-                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
                 letterSpacing = 0.1f
                 isAllCaps = true
                 setPadding(0, dp(16), 0, dp(4))
@@ -6016,7 +6016,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
             semanticVaultIndex.invalidate()
             Log.d(TAG, "Health record saved: ${file.absolutePath}")
             runOnUiThread {
-                Toast.makeText(this, "\u2705 Saved → 00_Inbox/${file.name}", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "\u2705 Saved â†’ 00_Inbox/${file.name}", Toast.LENGTH_LONG).show()
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error saving health record", e)
@@ -6263,7 +6263,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                     if (success && outputFile.exists() && outputFile.length() > 44) {
                         audioFile = outputFile
                         refreshTopScrollContainer()
-                        Toast.makeText(this@MainActivity, "Audio imported — tap Ask Doctor to transcribe", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, "Audio imported â€” tap Ask Doctor to transcribe", Toast.LENGTH_SHORT).show()
                     } else {
                         outputFile.delete()
                         Toast.makeText(this@MainActivity, "Could not import audio file", Toast.LENGTH_SHORT).show()
@@ -6439,7 +6439,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
 
     private fun showAudioChoiceSheet() {
         if (!isLoadAsrModel) {
-            Toast.makeText(this, "Voice model (Parakeet ASR) not loaded yet — check Models", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Voice model (Parakeet ASR) not loaded yet â€” check Models", Toast.LENGTH_SHORT).show()
             return
         }
         val sheet = BottomSheetDialog(this, R.style.DarkBottomSheetDialog)
@@ -6453,7 +6453,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
             text = "VOICE INPUT"
             setTextColor(Color.parseColor("#4D4D4D"))
             textSize = 10f
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
             letterSpacing = 0.08f
             isAllCaps = true
             setPadding(0, 0, 0, dp(16))
@@ -6517,7 +6517,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
             text = "Add Document"
             setTextColor(Color.parseColor("#4D4D4D"))
             textSize = 10f
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.doto_semibold)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
             letterSpacing = 0.08f
             isAllCaps = true
             setPadding(0, 0, 0, dp(16))
@@ -6717,7 +6717,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
     private fun runInboxHousekeeping() {
         val inboxDir = File(healthVaultDir, "00_Inbox")
         if (!inboxDir.exists()) {
-            Toast.makeText(this, "Inbox is empty — nothing to organize", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Inbox is empty â€” nothing to organize", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -6733,7 +6733,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
         }
 
         messages.add(Message("Organize my inbox (${inboxFiles.size} file${if (inboxFiles.size != 1) "s" else ""})", MessageType.USER))
-        messages.add(Message("*Organizing inbox — processing ${inboxFiles.size} record${if (inboxFiles.size != 1) "s" else ""}...*", MessageType.ASSISTANT))
+        messages.add(Message("*Organizing inbox â€” processing ${inboxFiles.size} record${if (inboxFiles.size != 1) "s" else ""}...*", MessageType.ASSISTANT))
         reloadRecycleView()
 
         modelScope.launch {
@@ -6748,14 +6748,14 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                 }
 
                 processed++
-                updateStatus("*Organizing inbox — $processed/${inboxFiles.size}: ${file.nameWithoutExtension}...*")
+                updateStatus("*Organizing inbox â€” $processed/${inboxFiles.size}: ${file.nameWithoutExtension}...*")
 
                 val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
                 val classifyPrompt = """You are a medical data classifier. Analyze the input and respond with EXACTLY this format:
 
 CATEGORY: [one of: medication, lab, eye, cardio, gi, ortho, skin, immune, neuro, genetics, diet, exercise, inventory, visit, therapy, insurance, not_medical]
 SUMMARY: [one-line summary of the medical data]
-ENTITIES: [key medical entities — drug names, dosages, test values, diagnoses, etc.]
+ENTITIES: [key medical entities â€” drug names, dosages, test values, diagnoses, etc.]
 
 If the data contains MULTIPLE categories, list them comma-separated in CATEGORY.
 If the data is NOT medically relevant at all, use: CATEGORY: not_medical"""
@@ -6823,7 +6823,7 @@ If the data is NOT medically relevant at all, use: CATEGORY: not_medical"""
             } else if (processed > 0) {
                 "Processed $processed record${if (processed != 1) "s" else ""} but none had medical content to file."
             } else {
-                "Inbox was empty — nothing to organize."
+                "Inbox was empty â€” nothing to organize."
             }
             updateStatus(resultMsg)
         }

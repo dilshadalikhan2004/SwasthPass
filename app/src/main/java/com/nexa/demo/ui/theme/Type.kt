@@ -29,13 +29,13 @@ val DotoFontFamily = FontFamily(
     Font(R.font.doto_bold, FontWeight.Bold)
 )
 
-// Set of Material typography styles using bundled Doto font
+// Crisp SansSerif for readable body text across Material Compose UI
 val Typography = Typography(
     bodyLarge = TextStyle(
-        fontFamily = DotoFontFamily,
+        fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
+        letterSpacing = 0.25.sp
     )
 )

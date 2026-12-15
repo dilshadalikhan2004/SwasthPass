@@ -107,14 +107,14 @@
                         android:id="@+id/tv_welcome_subtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:fontFamily="@font/doto"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="sans-serif"
                         android:gravity="center"
-                        android:lineHeight="20sp"
+                        android:lineHeight="22sp"
                         android:maxWidth="320dp"
                         android:text="Scan prescriptions, decode lab reports, and consult your on-device AI doctor—all offline."
-                        android:textColor="@color/obsidian_on_surface_variant"
-                        android:textSize="14sp" />
+                        android:textColor="#D1D5DB"
+                        android:textSize="15sp" />
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -132,7 +132,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:elevation="0dp"
-                    android:fontFamily="@font/doto_semibold"
+                    android:fontFamily="sans-serif-medium"
+                    android:textStyle="bold"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:letterSpacing="0"

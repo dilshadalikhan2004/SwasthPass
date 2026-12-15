@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="5dp"
-            android:fontFamily="@font/doto_medium"
+            android:fontFamily="sans-serif-medium"
             android:text="SWASTHPASS AI"
             android:textColor="@color/obsidian_on_surface_variant"
             android:textSize="11sp" />
@@ -39,7 +39,7 @@
         android:id="@+id/tv_message"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/doto"
+        android:fontFamily="sans-serif"
         android:lineSpacingExtra="4dp"
         android:linksClickable="true"
         android:text="Hello, I am Swasthpass AI"
@@ -94,7 +94,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
-                    android:fontFamily="@font/doto_semibold"
+                    android:fontFamily="sans-serif-medium"
                     android:text="Copy"
                     android:textColor="@color/obsidian_on_surface_variant"
                     android:textSize="11sp" />
@@ -124,7 +124,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
-                    android:fontFamily="@font/doto_semibold"
+                    android:fontFamily="sans-serif-medium"
                     android:text="Save to Vault"
                     android:textColor="@color/obsidian_on_surface_variant"
                     android:textSize="11sp" />
@@ -153,7 +153,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
-                    android:fontFamily="@font/doto_semibold"
+                    android:fontFamily="sans-serif-medium"
                     android:text="Speak"
                     android:textColor="@color/obsidian_on_surface_variant"
                     android:textSize="11sp" />
