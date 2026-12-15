@@ -60,6 +60,38 @@ class Gemma4Engine(
         const val MAX_SYSTEM_PROMPT_CHARS = 3800
         const val COMPACT_USER_MESSAGE_CHARS = 2200
         const val COMPACT_SYSTEM_PROMPT_CHARS = 1200
+        private const val MIN_VALID_LITERTLM_BYTES = 1024L * 1024L
+        private val LITERTLM_MAGIC = byteArrayOf(0x4C, 0x49, 0x54, 0x45, 0x52, 0x54, 0x4C, 0x4D) // "LITERTLM"
+
+        /**
+         * Validates that [file] is a complete, genuine `.litertlm` archive before calling
+         * `Engine.initialize()`, preventing native SIGSEGV inside `liblitertlm_jni.so` on
+         * truncated or invalid downloads.
+         *
+         * @return null if valid, or a descriptive error reason if invalid/incomplete.
+         */
+        internal fun validateModelFile(file: File): String? {
+            if (!file.exists() || !file.isFile) {
+                return "Gemma 4 model file missing at: ${file.absolutePath}"
+            }
+            if (file.length() < MIN_VALID_LITERTLM_BYTES) {
+                return "Gemma 4 model file is too small (${file.length()} bytes); please re-download."
+            }
+            val header = ByteArray(LITERTLM_MAGIC.size)
+            val bytesRead = try {
+                file.inputStream().use { it.read(header) }
+            } catch (e: Exception) {
+                return "Cannot read Gemma 4 model file: ${e.message}"
+            }
+            if (bytesRead < LITERTLM_MAGIC.size || !header.contentEquals(LITERTLM_MAGIC)) {
+                return "Invalid or corrupted Gemma 4 model header; please re-download."
+            }
+            val parentDir = file.parentFile
+            if (parentDir?.parentFile?.name == "models" && !File(parentDir, ".complete").exists()) {
+                return "Gemma 4 download is incomplete (missing .complete marker); please finish downloading."
+            }
+            return null
+        }
 
         internal fun isTokenLimitError(error: Throwable): Boolean {
             val msg = error.message?.lowercase().orEmpty()
@@ -96,8 +128,9 @@ class Gemma4Engine(
     suspend fun initialize() = withContext(Dispatchers.IO) {
         check(engine == null) { "Gemma4Engine is already initialised. Call close() before re-initialising." }
         val file = File(modelPath)
-        require(file.exists() && file.length() > 0) {
-            "Gemma 4 model file missing or empty at: $modelPath"
+        val validationError = validateModelFile(file)
+        require(validationError == null) {
+            validationError ?: "Invalid Gemma 4 model file at: $modelPath"
         }
         Log.i(TAG, "Initialising Gemma 4 E2B from: $modelPath")
 

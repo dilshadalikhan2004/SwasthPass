@@ -466,8 +466,8 @@ class MainActivity : FragmentActivity() {
         initTtsEngine()
         requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 1002)
         okdownload()
-        initData()
         initHealthVault()
+        initData()
         initView()
         setListeners()
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -2233,7 +2233,8 @@ class MainActivity : FragmentActivity() {
         for (dir in searchPaths) {
             if (!dir.exists() || !dir.isDirectory) continue
             val ggufFiles = dir.walkTopDown().maxDepth(2).filter {
-                it.isFile && (it.name.endsWith(".gguf", ignoreCase = true) ||
+                val completeOk = dir.name != "models" || File(it.parentFile, ".complete").exists()
+                it.isFile && completeOk && (it.name.endsWith(".gguf", ignoreCase = true) ||
                     it.name.endsWith(".litertlm", ignoreCase = true))
             }.toList()
 
@@ -4011,6 +4012,9 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
 
         downloadState = DownloadState.DOWNLOADING
         downloadingModelData = selectModelData
+        try {
+            File(selectModelData.modelDir(this@MainActivity), ".complete").delete()
+        } catch (_: Exception) {}
         llDownloading.visibility = View.VISIBLE
         pbDownloading.isIndeterminate = false
         tvDownloadProgress.text = "0%"
@@ -4098,6 +4102,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
 
                 // Create 0-byte files (e.g., empty config.json) directly so OkDownload only fetches non-empty files
                 val nonEmptyDownloads = mutableListOf<DownloadableFile>()
+                val expectedSizeByUrl = mutableMapOf<String, Long>()
                 for (df in filesToDownload) {
                     val sz = fileSizeMap[df.url] ?: 0L
                     if (sz == 0L) {
@@ -4106,6 +4111,7 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                     } else {
                         val effectiveUrl = activeFallbackMap[df.url] ?: df.url
                         nonEmptyDownloads.add(DownloadableFile(df.file, effectiveUrl))
+                        expectedSizeByUrl[effectiveUrl] = sz
                     }
                 }
 
@@ -4211,6 +4217,18 @@ You are a clinical tool, not a replacement for in-person care. Flag when somethi
                                 }
 
                                 EndCause.COMPLETED -> {
+                                    val expectedBytes = expectedSizeByUrl[task.url] ?: 0L
+                                    val actualBytes = task.file?.length() ?: 0L
+                                    if (expectedBytes > 0L && actualBytes < expectedBytes) {
+                                        Log.e(
+                                            TAG,
+                                            "Downloaded file incomplete for ${task.file?.name}: actual=$actualBytes expected=$expectedBytes"
+                                        )
+                                        finishDownloadFailure(
+                                            "Download incomplete (${actualBytes / (1024 * 1024)} / ${expectedBytes / (1024 * 1024)} MB). Please retry."
+                                        )
+                                        return@createListener1
+                                    }
                                     currentCount += 1
                                     if (currentCount >= totalCount) {
                                         if (pendingFallbacks.isNotEmpty()) {

@@ -257,6 +257,11 @@ fun ModelData.getNonExistModelFile(modelDir: File): String? {
             return it.file.absolutePath.replace("/data/user/0", "/data/data")
         }
     }
+    // Single-file LiteRT-LM downloads can leave partial multi-GB files on interruption;
+    // require .complete marker so an incomplete .litertlm file is never passed to native JNI.
+    if (type == "litert-lm" && !File(modelDir, ".complete").exists()) {
+        return modelDir.absolutePath
+    }
     return null
 }
 

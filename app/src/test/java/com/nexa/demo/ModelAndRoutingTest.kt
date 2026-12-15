@@ -41,7 +41,7 @@ class ModelAndRoutingTest {
     }
 
     @Test
-    fun `single-file litertlm model checks file existence and non-zero size`() {
+    fun `single-file litertlm model requires file existence, non-zero size, and complete marker`() {
         val modelDir = Files.createTempDirectory("gemma4_dir").toFile()
         val model = ModelData(
             id = "gemma4-e2b",
@@ -59,10 +59,44 @@ class ModelAndRoutingTest {
         target.writeBytes(byteArrayOf()) // 0-byte empty file
         assertNotNull(model.getNonExistModelFile(modelDir))
 
+        // Partial file without .complete marker must still be reported incomplete
         target.writeBytes(byteArrayOf(1, 2, 3, 4))
+        assertNotNull(model.getNonExistModelFile(modelDir))
+
+        // Writing .complete marker finalizes download
+        File(modelDir, ".complete").writeText("done")
         assertNull(model.getNonExistModelFile(modelDir))
 
         modelDir.deleteRecursively()
+    }
+
+    @Test
+    fun `gemma4 validateModelFile rejects truncated, invalid-header, and incomplete files`() {
+        val rootDir = Files.createTempDirectory("gemma_validate_test").toFile()
+        val modelsRoot = File(rootDir, "models").apply { mkdirs() }
+        val gemmaDir = File(modelsRoot, "gemma4-e2b").apply { mkdirs() }
+        val file = File(gemmaDir, Gemma4Engine.MODEL_FILENAME)
+
+        assertNotNull(Gemma4Engine.validateModelFile(file))
+
+        file.writeBytes(byteArrayOf(1, 2, 3, 4))
+        assertNotNull(Gemma4Engine.validateModelFile(file))
+
+        // Large file with wrong header must fail
+        val badBytes = ByteArray(1024 * 1024 + 64) { 0x41 }
+        file.writeBytes(badBytes)
+        assertNotNull(Gemma4Engine.validateModelFile(file))
+
+        // Valid LITERTLM header without .complete inside models/ must fail
+        "LITERTLM".toByteArray().copyInto(badBytes, destinationOffset = 0)
+        file.writeBytes(badBytes)
+        assertNotNull(Gemma4Engine.validateModelFile(file))
+
+        // Adding .complete satisfies validation
+        File(gemmaDir, ".complete").writeText("done")
+        assertNull(Gemma4Engine.validateModelFile(file))
+
+        rootDir.deleteRecursively()
     }
 
     @Test
