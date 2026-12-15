@@ -42,32 +42,67 @@ Accessible directly from the **Home Dashboard (Care & Insights)** and unified in
 
 ---
 
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    U["User Inputs (Camera · Gallery · Voice · Chat)"] --> PR["PipelineRouter"]
+
+    subgraph AI["On-Device Inference Stack (Zero Cloud Sync)"]
+        OCR["PaddleOCR (NPU)"]
+        VLM["OmniNeural-4B Vision (NPU)"]
+        LLM["Gemma 4 E2B (LiteRT-LM) / Qwen3-4B"]
+        ASR["Parakeet ASR (NPU)"]
+        EMB["EmbedGemma (NPU RAG)"]
+    end
+
+    PR --> OCR
+    PR --> VLM
+    PR --> LLM
+    PR --> ASR
+    LLM <--> EMB
+    VLM <--> EMB
+
+    OCR --> REV["DocumentReviewActivity (Human Verification)"]
+    VLM --> REV
+    REV --> HV["Health Vault (Markdown · Archives · .vault_trash)"]
+    ASR --> HV
+
+    subgraph HUB["5 Core Care & Insights Features (ClinicalHubActivity)"]
+        HJ["Health Journey (Biomarker Trends)"]
+        MC["Medicine Companion (Confirmed Rx & Reminders)"]
+        DV["Doctor Visit Assistant (Offline PDF Brief)"]
+        EC["Emergency Health Card (Offline SOS Profile)"]
+        RC["Health Record Checker (Conflict Audit)"]
+    end
+
+    HV --> HJ
+    HV --> MC
+    HV --> DV
+    HV --> EC
+    HV --> RC
+```
+
+---
+
 ## Medical Document Intelligence Pipeline
 
 A modular, non-destructive verification pipeline built under `com.nexa.demo.docai`:
 
-```text
-Document Capture (Camera / Gallery)
-   │
-   ▼
-ImagePreprocessor       ──► Archives untouched original to vault_sources/
-   │                        Runs quality/blur/skew/contrast checks on working copy
-   ▼
-OcrLayoutEngine         ──► Layout-ordered reading, multi-column & table reconstruction
-   │
-   ├──► DocumentClassifier  ──► Rx, Handwritten Rx, Eye Rx, Lab Report, Discharge, Bill, Cert
-   ├──► HandwritingAssessor ──► Detects handwritten/cursive & noisy OCR; triggers VLM path
-   ▼
-DocumentSchemas         ──► Strict schema JSON extraction (OmniNeural-4B / Gemma 4 / LLM)
-   │
-   ▼
-ExtractionValidator     ──► Deterministic format/sign/decimal/OD-OS/unit/duplicate checks
-   │
-   ▼
-DocumentReviewActivity  ──► Pinch-zoom image inspection + inline field edit/confirm/retake
-   │
-   ▼
-VerifiedVaultWriter     ──► Atomic provenance JSON + Vault Markdown + Dated Timeline entry
+```mermaid
+flowchart TD
+    CAP["Document Capture (Camera / Gallery)"] --> PREP["ImagePreprocessor (Archives Original · Blur/Skew/Contrast Check)"]
+    PREP --> QUALITY{"Quality Sufficient?"}
+    QUALITY -- "No" --> RETAKE["Prompt Retake (Original Preserved)"]
+    QUALITY -- "Yes" --> OCRL["OcrLayoutEngine (Layout-Ordered Reading & Tables)"]
+    OCRL --> CLS["DocumentClassifier & HandwritingAssessor"]
+    CLS --> HW{"Handwriting / Unclear OCR?"}
+    HW -- "Yes (Auto-Upgrade on Snapdragon)" --> VLMEXT["OmniNeural-4B Vision (Direct Image JSON Extraction)"]
+    HW -- "No (Clean Printed)" --> LLMEXT["DocumentSchemas Extraction (Gemma 4 / LLM / VLM)"]
+    VLMEXT --> VAL["ExtractionValidator (Sign · Decimal · OD/OS · Unit · Conflict Checks)"]
+    LLMEXT --> VAL
+    VAL --> REVIEW["DocumentReviewActivity (Zoomable Source · 3-State Confidence · Inline Edit)"]
+    REVIEW -- "User Confirms" --> VAULT["VerifiedVaultWriter (Archive JSON + Vault Markdown + Timeline)"]
 ```
 
 ---
